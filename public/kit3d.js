@@ -368,13 +368,15 @@ const P_CAR=(s,c)=>{
  const wheelSpin=[];let wheelRef=null,brakeRef=null;
  const wheelPos=[[1.26,.34,.75],[1.26,.34,-.75],[-1.26,.34,.75],[-1.26,.34,-.75]];
  wheelPos.forEach(([wx,wy,wz],wi)=>{
-  const wg=new THREE.Group();wg.position.set(wx,wy,wz);root.add(wg);
+  const wg=new THREE.Group();wg.position.set(wx,.36,wz);root.add(wg);
   const rot=new THREE.Group();wg.add(rot);wheelSpin.push(rot);
-  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.23,36),rubM);tire.rotation.x=PI/2;tire.castShadow=true;rot.add(tire);
-  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.24,28),steelM);rim.rotation.x=PI/2;rot.add(rim);
-  for(let i=0;i<5;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.045,.22,.25),darkM);sp.rotation.z=i*TAU/5;rot.add(sp)}
-  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.04,24),brassM);disc.rotation.x=PI/2;wg.add(disc);
-  const cal=new THREE.Mesh(new RoundedBoxGeometry(.09,.12,.08,2,.02),MAT.painted(0xe83b2b));cal.position.set(.12,.10,wz>0?.07:-.07);wg.add(cal);
+  const tire=new THREE.Mesh(new THREE.TorusGeometry(.28,.085,18,36),rubM);tire.castShadow=true;rot.add(tire);
+  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.16,28),darkM);barrel.rotation.x=PI/2;rot.add(barrel);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.21,.21,.05,28),steelM);rim.rotation.x=PI/2;rim.position.z=wz>0?.06:-.06;rot.add(rim);
+  for(let i=0;i<5;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.038,.20,.06),steelM);sp.rotation.z=i*TAU/5;sp.position.z=wz>0?.07:-.07;rot.add(sp)}
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.08,16),brassM);cap.rotation.x=PI/2;cap.position.z=wz>0?.075:-.075;rot.add(cap);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.04,24),brassM);disc.rotation.x=PI/2;wg.add(disc);
+  const cal=new THREE.Mesh(new RoundedBoxGeometry(.09,.12,.08,2,.02),MAT.painted(0xe83b2b));cal.position.set(.12,.10,wz>0?.05:-.05);wg.add(cal);
   if(wi===0){wheelRef=wg;brakeRef=cal}
  });
  c.tick((dt,t)=>{wheelSpin.forEach(w=>w.rotation.z-=dt*3.2);rfan.rotation.x+=dt*9;pistons.forEach((p,i)=>p.position.y=.69+Math.sin(t*10+i*1.6)*.05)});
@@ -448,7 +450,7 @@ const P_VIDHANSABHA=(s,c)=>{
  c.part("wings","Wing colonnades",wingsG,.4,V(-1.7,.75,.75),["wing","wings","office","offices","arcade"]);
  c.part("steps","Grand staircase",stepsG,.3,V(0,.28,1.35),["steps","stairs","staircase"]);
  c.part("plinth","Courtyard plinth",plinth,.5,V(2.1,.26,1.1),["plinth","courtyard","base"]);
- return {root,view:{elev:20,azim:24,fit:.9,target:.38}};
+ return {root,view:{elev:20,azim:24,fit:1.05,target:.44}};
 };
 const P_ROCKET=(s,c)=>{
  const root=new THREE.Group();const whiteM=M_MARBLE(0xf3f5f8),orgM=MAT.painted(0xe8622a),darkM=MAT.darksteel(),steelM=MAT.steel();
@@ -476,7 +478,7 @@ const P_ROCKET=(s,c)=>{
  c.part("boosters","Strap-on boosters",boostG,.2,V(.52,1.2,0),["boosters","solid"]);
  c.part("fins","Stabiliser fins",finsG,.2,V(.55,.65,0),["fins","fin","wings"]);
  c.part("nozzle","Engine nozzle",nozzle,.2,V(0,-.15,0),["nozzle","exhaust","thrust"]);
- return {root,view:{elev:16,azim:28,fit:.95,target:.48}};
+ return {root,view:{elev:16,azim:28,fit:1.18,target:.50}};
 };
 const P_AIRPLANE=(s,c)=>{
  const root=new THREE.Group();const whiteM=M_MARBLE(0xf4f6fa),blueM=MAT.painted(0x0b4c99),steelM=MAT.steel(),glassM=MAT.acrylic(0x6fb8ff);
@@ -837,13 +839,159 @@ const P_TURBINE=(s,c)=>{
  c.part("tower","Support tower & base",tower,.55,V(.3,0,0),["tower","nacelle","base"]);
  return {root,view:{elev:14,azim:34,fit:.95,target:.52}};
 };
+const P_BATTERY=(s,c)=>{
+ const root=new THREE.Group();
+ const steelM=MAT.steel(),darkM=MAT.darksteel(),brassM=MAT.brass(),copM=MAT.copper(),graphM=MAT.graphite();
+ const sepM=MAT.acrylic(0x4be0ff);
+ const plinth=new THREE.Mesh(new RoundedBoxGeometry(2.2,.16,1.8,3,.04),PM({map:procTex("brushed"),metalness:.75,roughness:.32}));plinth.position.y=.08;plinth.receiveShadow=true;root.add(plinth);
+ const negBase=new THREE.Mesh(new THREE.CylinderGeometry(.74,.74,.08,36),steelM);negBase.position.y=.22;root.add(negBase);
+ const casing=new THREE.Mesh(new THREE.CylinderGeometry(.74,.74,1.95,36,1,true,PI*.72,PI*1.35),PM({color:0x23334d,metalness:.35,roughness:.45,side:2}));casing.position.y=1.22;casing.castShadow=true;root.add(casing);
+ const zincCup=new THREE.Mesh(new THREE.CylinderGeometry(.68,.68,1.88,36,1,true,PI*.74,PI*1.30),PM({color:0x8a97a8,metalness:.8,roughness:.35,side:2}));zincCup.position.y=1.20;root.add(zincCup);
+ const paste=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,1.76,32,1,false,PI*.78,PI*1.22),PM({color:0x262930,roughness:.9,side:2}));paste.position.y=1.18;root.add(paste);
+ const sep=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,1.80,32,1,true,PI*.75,PI*1.26),sepM);sep.position.y=1.19;root.add(sep);
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,2.05,24),graphM);rod.position.y=1.28;rod.castShadow=true;root.add(rod);
+ const sealTop=new THREE.Mesh(new THREE.CylinderGeometry(.70,.70,.10,36,1,false,PI*.72,PI*1.35),MAT.painted(0xd93838));sealTop.position.y=2.20;root.add(sealTop);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.22,.24,.18,24),brassM);cap.position.y=2.36;cap.castShadow=true;root.add(cap);
+ const eCurve=new THREE.CatmullRomCurve3([V(.32,2.38,0),V(1.05,2.38,0),V(1.05,1.25,0),V(1.05,.24,0),V(.74,.24,0)]);
+ const wire=tube([V(.24,2.38,0),V(1.05,2.38,0),V(1.05,.24,0),V(.74,.24,0)],.028,copM,false,24);root.add(wire);
+ const ef=flow([eCurve],{color:"#ffdf78",size:.11,per:6,speed:.55});root.add(ef.obj);
+ c.tick(dt=>ef.update(dt));
+ c.part("cap","Positive cap (+)",cap,.2,V(0,.12,0),["positive","cap","anode","cathode","plus"]);
+ c.part("rod","Carbon graphite rod",rod,.2,V(0,-.1,0),["carbon","rod","graphite","electrode"]);
+ c.part("paste","Electrolyte paste",paste,.35,V(.2,-.35,0),["electrolyte","paste","chemical","manganese"]);
+ c.part("casing","Zinc outer casing (−)",zincCup,.4,V(-.55,0,0),["zinc","casing","negative","minus"]);
+ c.part("current","Electron flow",wire,.2,V(.4,.2,0),["current","electron","flow"]);
+ return {root,view:{elev:18,azim:32,fit:.95,target:.45}};
+};
+const P_PULLEY=(s,c)=>{
+ const root=new THREE.Group();
+ const woodM=PM({map:procTex("wood"),roughness:.68}),steelM=MAT.steel(),brassM=MAT.brass(),ropeM=M_MARBLE(0xe4d4a8);
+ const base=new THREE.Mesh(new RoundedBoxGeometry(2.6,.18,1.6,3,.04),woodM);base.position.y=.09;base.receiveShadow=true;root.add(base);
+ const postL=new THREE.Mesh(new RoundedBoxGeometry(.16,2.5,.18,2,.02),MAT.darksteel());postL.position.set(-.95,1.42,0);postL.castShadow=true;root.add(postL);
+ const postR=new THREE.Mesh(new RoundedBoxGeometry(.16,2.5,.18,2,.02),MAT.darksteel());postR.position.set(.95,1.42,0);postR.castShadow=true;root.add(postR);
+ const beam=new THREE.Mesh(new RoundedBoxGeometry(2.2,.18,.22,2,.02),MAT.darksteel());beam.position.set(0,2.68,0);beam.castShadow=true;root.add(beam);
+ const bracket=new THREE.Mesh(new RoundedBoxGeometry(.14,.38,.28,2,.02),steelM);bracket.position.set(0,2.42,0);root.add(bracket);
+ const wheelG=new THREE.Group();wheelG.position.set(0,2.18,0);root.add(wheelG);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.42,.06,16,40),brassM);rim.castShadow=true;wheelG.add(rim);
+ const disc=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.08,28),steelM);disc.rotation.x=PI/2;wheelG.add(disc);
+ for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.035,.72,.10),MAT.darksteel());sp.rotation.z=i*PI/3;wheelG.add(sp)}
+ const axle=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.32,16),steelM);axle.rotation.x=PI/2;wheelG.add(axle);
+ const loadG=new THREE.Group();root.add(loadG);
+ const ropeL=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.25,12),ropeM);ropeL.position.set(-.42,1.55,0);loadG.add(ropeL);
+ const weight=new THREE.Mesh(new THREE.CylinderGeometry(.26,.30,.46,24),brassM);weight.position.set(-.42,.80,0);weight.castShadow=true;loadG.add(weight);
+ const ropeR=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.35,12),ropeM);ropeR.position.set(.42,1.50,0);root.add(ropeR);
+ const eff=arrowMesh(V(.42,.92,0),V(.42,.38,0),0x4ee696,.042);root.add(eff);
+ c.tick((dt,t)=>{const k=Math.sin(t*1.8);wheelG.rotation.z=k*.8;loadG.position.y=k*.18;eff.position.y=-k*.18});
+ c.part("wheel","Grooved pulley wheel",wheelG,.42,V(0,.25,0),["wheel","pulley","groove","rim"]);
+ c.part("axle","Axle & support frame",bracket,.24,V(0,.2,0),["axle","frame","pivot"]);
+ c.part("rope","Rope (tension)",ropeR,.2,V(0,0,0),["rope","string","cable","tension"]);
+ c.part("load","Load (weight)",weight,.28,V(),["load","weight","mass"]);
+ c.part("effort","Effort force",eff,.22,V(0,-.25,0),["effort","force","pull"]);
+ return {root,view:{elev:16,azim:28,fit:.95,target:.48}};
+};
+const P_LEVER=(s,c)=>{
+ const root=new THREE.Group();
+ const woodM=PM({map:procTex("wood"),roughness:.68}),brassM=MAT.brass(),darkM=MAT.darksteel();
+ const base=new THREE.Mesh(new RoundedBoxGeometry(4.2,.18,1.5,3,.04),woodM);base.position.y=.09;base.receiveShadow=true;root.add(base);
+ const tri=new THREE.Shape();tri.moveTo(-.36,0);tri.lineTo(.36,0);tri.lineTo(0,.68);tri.closePath();
+ const fulc=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:.62,bevelEnabled:true,bevelThickness:.02,bevelSize:.02}),brassM);
+ fulc.geometry.translate(0,0,-.31);fulc.position.set(-.45,.18,0);fulc.castShadow=true;root.add(fulc);
+ const beamG=new THREE.Group();beamG.position.set(-.45,.88,0);root.add(beamG);
+ const beam=new THREE.Mesh(new RoundedBoxGeometry(3.6,.11,.36,2,.02),PM({color:0xb8763e,roughness:.5}));beam.position.set(.45,.05,0);beam.castShadow=true;beamG.add(beam);
+ const loadBox=new THREE.Mesh(new RoundedBoxGeometry(.48,.48,.48,3,.04),darkM);loadBox.position.set(-.95,.34,0);loadBox.castShadow=true;beamG.add(loadBox);
+ const eff=arrowMesh(V(1.95,.72,0),V(1.95,.12,0),0x4ee696,.048);beamG.add(eff);
+ c.tick((dt,t)=>{beamG.rotation.z=Math.sin(t*1.6)*.12});
+ c.part("fulcrum","Fulcrum (pivot)",fulc,.32,V(0,.35,0),["fulcrum","pivot","wedge"]);
+ c.part("beam","Lever arm (beam)",beam,.4,V(.3,.1,0),["beam","arm","bar"]);
+ c.part("load","Load weight",loadBox,.28,V(),["load","weight","resistance"]);
+ c.part("effort","Effort force",eff,.25,V(0,-.25,0),["effort","force","push"]);
+ return {root,view:{elev:18,azim:24,fit:.95,target:.32}};
+};
+const P_PLANT=(s,c)=>{
+ const root=new THREE.Group();
+ const potM=MAT.painted(0xb85a32).clone();potM.side=2;
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.72,.52,.72,28,1,false,PI*.65,PI*1.28),potM);pot.position.y=.36;pot.castShadow=true;root.add(pot);
+ const rim=new THREE.Mesh(new THREE.CylinderGeometry(.76,.74,.10,28,1,true,PI*.65,PI*1.28),potM);rim.position.y=.69;root.add(rim);
+ const soilM=M_STONE(0x4a3322).clone();soilM.side=2;
+ const soil=new THREE.Mesh(new THREE.CylinderGeometry(.67,.47,.58,28,1,false,PI*.70,PI*1.18),soilM);soil.position.y=.39;root.add(soil);
+ const rootsG=new THREE.Group();root.add(rootsG);
+ rootsG.add(tube([V(0,.68,0),V(.02,.42,.04),V(0,.16,.06)],.046,M_MARBLE(0xe4dac4),false,16));
+ rootsG.add(tube([V(0,.56,0),V(.20,.38,.22),V(.36,.20,.32)],.034,M_MARBLE(0xd8ceb8),false,16));
+ rootsG.add(tube([V(.14,.42,.15),V(.28,.34,.08),V(.40,.25,.14)],.022,M_MARBLE(0xd8ceb8),false,12));
+ rootsG.add(tube([V(0,.60,0),V(.08,.36,.28),V(.14,.18,.38)],.030,M_MARBLE(0xd8ceb8),false,14));
+ rootsG.add(tube([V(0,.68,0),V(-.25,.42,.22),V(-.42,.22,.32)],.032,M_MARBLE(0xd8ceb8),false,16));
+ rootsG.add(tube([V(0,.68,0),V(.28,.40,-.18),V(.45,.20,-.28)],.030,M_MARBLE(0xd8ceb8),false,16));
+ const stemC=new THREE.CatmullRomCurve3([V(0,.68,0),V(.04,1.35,.02),V(0,2.15,0)]);
+ const stem=new THREE.Mesh(new THREE.TubeGeometry(stemC,24,.075,16,false),M_FOLIAGE(0x2d8a42));stem.castShadow=true;root.add(stem);
+ const wFlow=flow([stemC],{color:"#52c4ff",size:.09,per:5,speed:.45});root.add(wFlow.obj);
+ const lSh=new THREE.Shape();lSh.moveTo(0,0);lSh.bezierCurveTo(.35,.28,.85,.22,1.15,0);lSh.bezierCurveTo(.85,-.22,.35,-.28,0,0);
+ const lGeo=new THREE.ExtrudeGeometry(lSh,{depth:.04,bevelEnabled:true,bevelThickness:.015,bevelSize:.015});
+ const leavesG=new THREE.Group();root.add(leavesG);
+ for(const [y,ry,rz] of [[1.25,.2,.22],[1.58,PI-.3,-.25],[1.82,.9,.18]]){
+  const lf=new THREE.Mesh(lGeo,PM({color:0x38a352,roughness:.45,clearcoat:.35}));lf.rotation.set(-PI/2,ry,rz);lf.position.set(0,y,0);lf.castShadow=true;leavesG.add(lf);
+ }
+ const flwG=new THREE.Group();flwG.position.set(0,2.22,0);root.add(flwG);
+ const pistil=new THREE.Mesh(new THREE.SphereGeometry(.18,20,16),MAT.emissive(0xf6c93b,1.1));flwG.add(pistil);
+ for(let i=0;i<6;i++){
+  const a=i*TAU/6;const pg=new THREE.SphereGeometry(.22,18,12);pg.scale(1.35,.32,.75);
+  const pt=new THREE.Mesh(pg,MAT.painted(0xf25268));pt.position.set(Math.cos(a)*.32,.04,Math.sin(a)*.32);pt.rotation.y=-a;pt.rotation.z=.22;flwG.add(pt);
+ }
+ c.tick((dt,t)=>{wFlow.update(dt);flwG.rotation.y=Math.sin(t*.5)*.12});
+ c.part("roots","Roots (water absorption)",rootsG,.35,V(-.2,.4,.2),["root","roots","water","soil"]);
+ c.part("stem","Stem (xylem transport)",stem,.2,V(0,1.4,0),["stem","xylem","support"]);
+ c.part("leaves","Leaves (photosynthesis)",leavesG,.35,V(.6,1.4,0),["leaf","leaves","chlorophyll"]);
+ c.part("flower","Flower (petals & stamen)",flwG,.32,V(0,.2,0),["flower","petal","stamen","pistil"]);
+ return {root,view:{elev:22,azim:28,fit:.95,target:.45}};
+};
 const P_CUSTOM=(s,c)=>{
  const root=new THREE.Group();const p=s.params||{};const shapes=Array.isArray(p.shapes)?p.shapes:[];
- const spinners=[],bobs=[],pulses=[],anchors=new Map();
+ const spinners=[],bobs=[],pulses=[],anchors=new Map(),seenLbl=new Set();
  const makeMat=(sh)=>{const mat=customMat(sh,sh?.color);const tx=procTex(sh?.tex);if(tx){mat.map=tx;mat.needsUpdate=true}return mat};
+ const makeOpenBox=(w,h,d,t,mat,sh)=>{
+  const g=new THREE.Group();const th=clamp(t??Math.min(w,h,d)*.08,.02,.25);
+  const add=(bw,bh,bd,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m)};
+  add(w,th,d,0,-h/2+th/2,0);
+  if(sh?.open!=="top")add(w,th,d,0,h/2-th/2,0);
+  add(w,h,th,0,0,-d/2+th/2);
+  add(th,h,d,-w/2+th/2,0,0);
+  if(sh?.open==="front")add(th,h,d,w/2-th/2,0,0);
+  return g;
+ };
  const buildOne=(sh)=>{
   const t=String(sh?.type||"box").toLowerCase();const mat=makeMat(sh);
   let geo=null;
+  if(t==="openbox"||((t==="box"||t==="rbox")&&sh.arc!=null&&sh.arc<6.0)){return makeOpenBox(clamp(sh.w??1.6,.08,10),clamp(sh.h??1.2,.08,10),clamp(sh.d??1.4,.08,10),sh.t,mat,sh)}
+  if(t==="wheel"){
+   const R=clamp(sh.r??sh.R??.45,.08,4),W2=clamp(sh.w??sh.h??R*.48,.05,2),spN=clamp(Math.round(sh.spokes??5),3,10);
+   const wg=new THREE.Group();const tr=R*.24,rm=R-tr;
+   const tire=new THREE.Mesh(new THREE.TorusGeometry(rm,tr,16,36),M_RUBBER());tire.castShadow=true;wg.add(tire);
+   const bar=new THREE.Mesh(new THREE.CylinderGeometry(rm*.84,rm*.84,W2*.78,28),MAT.darksteel());bar.rotation.x=PI/2;wg.add(bar);
+   const hub=new THREE.Mesh(new THREE.CylinderGeometry(rm*.30,rm*.30,W2*.95,20),MAT.steel());hub.rotation.x=PI/2;wg.add(hub);
+   for(let i=0;i<spN;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(rm*.11,rm*1.58,W2*.42),MAT.steel());sp.rotation.z=i*TAU/spN;wg.add(sp)}
+   if(String(sh.axis||"z").toLowerCase()==="x")wg.rotation.y=PI/2;
+   return wg;
+  }
+  if(t==="gear"){
+   const R=clamp(sh.r??sh.R??.45,.08,4),H2=clamp(sh.h??.12,.03,2),tn=clamp(Math.round(sh.teeth??12),6,28);
+   const gs=new THREE.Shape();const ir=R*.82;
+   for(let i=0;i<tn;i++){const a0=i*TAU/tn,step=TAU/tn;const p=[a0,a0+step*.22,a0+step*.34,a0+step*.62,a0+step*.74];const r=[ir,ir,R,R,ir];p.forEach((ang,idx)=>{const px=Math.cos(ang)*r[idx],py=Math.sin(ang)*r[idx];if(i===0&&idx===0)gs.moveTo(px,py);else gs.lineTo(px,py)})}
+   gs.closePath();const hole=new THREE.Path();hole.absarc(0,0,R*.24,0,TAU,true);gs.holes.push(hole);
+   geo=new THREE.ExtrudeGeometry(gs,{depth:H2,bevelEnabled:true,bevelThickness:.01,bevelSize:.01});geo.translate(0,0,-H2/2);
+   const m=new THREE.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;
+   const ax=String(sh.axis||"z").toLowerCase();if(ax==="x")m.rotation.y=PI/2;else if(ax==="y")m.rotation.x=PI/2;return m;
+  }
+  if(t==="spring"){
+   const R=clamp(sh.r??.25,.04,3),H2=clamp(sh.h??1.1,.1,6),turns=clamp(sh.turns??5,2,14),wr=clamp(sh.t??.035,.008,.25);
+   const pts=[];for(let i=0;i<=turns*14;i++){const k=i/(turns*14),a=k*turns*TAU;pts.push(V(Math.cos(a)*R,(k-.5)*H2,Math.sin(a)*R))}
+   const m=tube(pts,wr,mat,false,turns*14);m.castShadow=true;
+   const ax=String(sh.axis||"y").toLowerCase();if(ax==="x")m.rotation.z=-PI/2;else if(ax==="z")m.rotation.x=PI/2;return m;
+  }
+  if(t==="propeller"){
+   const R=clamp(sh.r??.75,.12,4),bn=clamp(Math.round(sh.blades??3),2,6),pg=new THREE.Group();
+   const hub=new THREE.Mesh(new THREE.SphereGeometry(R*.18,18,14),MAT.darksteel());hub.scale.set(1,1.3,1);pg.add(hub);
+   for(let i=0;i<bn;i++){const arm=new THREE.Group();arm.rotation.y=i*TAU/bn;const b=new THREE.Mesh(new RoundedBoxGeometry(R*.92,.025,R*.18,2,.01),mat);b.position.x=R*.5;b.rotation.x=.26;b.castShadow=true;arm.add(b);pg.add(arm)}
+   const ax=String(sh.axis||"y").toLowerCase();if(ax==="z")pg.rotation.x=PI/2;else if(ax==="x")pg.rotation.z=-PI/2;return pg;
+  }
   if(t==="box"||t==="rbox"){const [w,h,d]=[clamp(sh.w??1,.03,10),clamp(sh.h??1,.03,10),clamp(sh.d??1,.02,10)];geo=t==="rbox"?new RoundedBoxGeometry(w,h,d,3,clamp(sh.r??.06,.005,Math.min(w,h,d)*.3)):new THREE.BoxGeometry(w,h,d)}
   else if(t==="cylinder"){const arc=clamp(sh.arc??TAU,.4,TAU),as=sh.arcStart!=null?+sh.arcStart:(arc<TAU-.05?(Math.abs(+sh.rx||0)>=45&&!sh.rz?PI*1.15:PI*.72):0);geo=new THREE.CylinderGeometry(clamp(sh.rt??sh.r??.3,.008,8),clamp(sh.rb??sh.r??.3,.008,8),clamp(sh.h??1,.02,10),32,1,!!sh.openEnded,as,arc);if(sh.openEnded||arc<TAU)mat.side=THREE.DoubleSide}
   else if(t==="sphere"||t==="dome"){geo=t==="dome"?new THREE.SphereGeometry(clamp(sh.r??.6,.02,8),32,20,0,TAU,0,PI/2):new THREE.SphereGeometry(clamp(sh.r??.5,.02,8),32,24)}
@@ -866,14 +1014,16 @@ const P_CUSTOM=(s,c)=>{
   let recorded=false;
   const placeCopy=(ox,oy,oz,rxExtra,ryExtra,rzExtra,sx,sz)=>{
    const m=buildOne(sh);m.position.set(ox,oy,oz);
-   const rx=((+sh?.rx||0)*D2R)+rxExtra,ry=((+sh?.ry||0)*D2R*(sx<0?-1:1)*(sz<0?-1:1))+ryExtra,rz=((+sh?.rz||0)*D2R*(sx<0?-1:1))+rzExtra;
+   const skipTilt=String(sh?.type||"").toLowerCase()==="wheel";
+   const rx=skipTilt?0:((+sh?.rx||0)*D2R)+rxExtra,ry=((+sh?.ry||0)*D2R*(sx<0?-1:1)*(sz<0?-1:1))+ryExtra,rz=skipTilt?0:((+sh?.rz||0)*D2R*(sx<0?-1:1))+rzExtra;
    if(rx||ry||rz)m.rotation.set(rx,ry,rz);
    if(sh?.sx||sh?.sy||sh?.sz)m.scale.set(clamp(sh.sx??1,.05,8),clamp(sh.sy??1,.05,8),clamp(sh.sz??1,.05,8));
    root.add(m);
    if(sh?.spin&&Array.isArray(sh.spin))spinners.push({m,sp:sh.spin});
    if(sh?.bob)bobs.push({m,y0:oy,amp:+sh.bob||.08});
    if(sh?.pulse)pulses.push({m,base:m.scale.clone()});
-   if(!recorded&&sh?.partKey&&!anchors.has(sh.partKey)){recorded=true;anchors.set(sh.partKey,{m,label:sh.partLabel||sh.partKey})}
+   const lblTxt=String(sh?.partLabel||sh?.partKey||"").trim();const lblNorm=lblTxt.toLowerCase();
+   if(!recorded&&sh?.partKey&&!anchors.has(sh.partKey)&&(!lblNorm||!seenLbl.has(lblNorm))){recorded=true;if(lblNorm)seenLbl.add(lblNorm);anchors.set(sh.partKey,{m,label:lblTxt||sh.partKey})}
   };
   for(const sx of sxList)for(const sz of szList){
    if(radN){const rr=clamp(sh.radialR??.5,0,5);for(let k=0;k<radN;k++){const a=k*TAU/radN;placeCopy((+sh?.x||0)*sx+Math.cos(a)*rr,+sh?.y||0,(+sh?.z||0)*sz+Math.sin(a)*rr,0,-a,0,sx,sz)}}
@@ -890,10 +1040,10 @@ const P_CUSTOM=(s,c)=>{
  });
  return {root,view:{elev:22,azim:30,fit:.95,target:.42}};
 };
-export const PRESETS={solar_system:P_SOLAR,planet:P_PLANET,bohr_atom:P_ATOM,molecule:P_MOLECULE,dc_motor:P_MOTOR,bar_magnet:P_MAGNET,volcano:P_VOLCANO,earth_layers:P_LAYERS,solid:P_SOLID,car:P_CAR,vidhansabha:P_VIDHANSABHA,rocket:P_ROCKET,airplane:P_AIRPLANE,taj_mahal:P_TAJ,electric_circuit:P_CIRCUIT,water_cycle:P_WATER_CYCLE,photosynthesis:P_PHOTOSYNTHESIS,optics:P_OPTICS,helicopter:P_HELICOPTER,camera:P_CAMERA,submarine:P_SUBMARINE,speaker:P_SPEAKER,wind_turbine:P_TURBINE,custom_3d:P_CUSTOM};
+export const PRESETS={solar_system:P_SOLAR,planet:P_PLANET,bohr_atom:P_ATOM,molecule:P_MOLECULE,dc_motor:P_MOTOR,bar_magnet:P_MAGNET,volcano:P_VOLCANO,earth_layers:P_LAYERS,solid:P_SOLID,car:P_CAR,vidhansabha:P_VIDHANSABHA,rocket:P_ROCKET,airplane:P_AIRPLANE,taj_mahal:P_TAJ,electric_circuit:P_CIRCUIT,water_cycle:P_WATER_CYCLE,photosynthesis:P_PHOTOSYNTHESIS,optics:P_OPTICS,helicopter:P_HELICOPTER,camera:P_CAMERA,submarine:P_SUBMARINE,speaker:P_SPEAKER,wind_turbine:P_TURBINE,battery:P_BATTERY,pulley:P_PULLEY,lever:P_LEVER,plant:P_PLANT,custom_3d:P_CUSTOM};
 /** Build a scene. Throws on an unknown preset so the caller can fall back to 2D. */
 /* v22: kit labels in the lesson language. The AI's label wins when it is in the right script; otherwise these translations are used, never a stray English label in a Gujarati/Hindi scene. */
-const TRL={gu:{"Ash and gases": "રાખ અને વાયુઓ", "Atmosphere": "વાતાવરણ", "Axis": "ધરી", "Axle": "ધરી (શાફ્ટ)", "Bar magnet": "ગજિયો ચુંબક", "Battery": "બેટરી", "Carbon brush": "કાર્બન બ્રશ", "Chloride ion Cl⁻": "ક્લોરાઇડ આયન Cl⁻", "Coil (armature)": "ગૂંચળું (આર્મેચર)", "Compass": "હોકાયંત્ર", "Crater": "જ્વાળામુખ", "Crust": "પોપડો", "Current": "વિદ્યુતપ્રવાહ", "Electron": "ઇલેક્ટ્રોન", "Face": "સપાટી", "Inner core": "આંતરિક કેન્દ્ર", "Iron filings": "લોખંડનો ભૂકો", "Lava": "લાવા", "Layers of rock": "ખડકનાં સ્તરો", "Magma chamber": "મેગ્મા કોઠી", "Magnetic field (N → S)": "ચુંબકીય ક્ષેત્ર (N → S)", "Magnetic field line": "ચુંબકીય ક્ષેત્રરેખા", "Main vent (conduit)": "મુખ્ય નળી", "Mantle": "પ્રાવરણ", "Moon": "ચંદ્ર", "Neutron": "ન્યુટ્રોન", "North pole (N)": "ઉત્તર ધ્રુવ (N)", "North pole": "ઉત્તર ધ્રુવ", "Nucleus": "ન્યુક્લિયસ", "Outer core": "બાહ્ય કેન્દ્ર", "Proton": "પ્રોટોન", "Rings": "વલયો", "Sodium ion Na⁺": "સોડિયમ આયન Na⁺", "South pole (S)": "દક્ષિણ ધ્રુવ (S)", "South pole": "દક્ષિણ ધ્રુવ", "Split ring (commutator)": "વિભાજિત વલય (કૉમ્યુટેટર)", "Sun": "સૂર્ય", "Vertex": "શિરોબિંદુ", "Edge": "ધાર", "Length": "લંબાઈ", "Breadth": "પહોળાઈ", "Height": "ઊંચાઈ", "Radius": "ત્રિજ્યા", "Slant height": "ત્રાંસી ઊંચાઈ", "Base": "પાયો", "Mercury": "બુધ", "Venus": "શુક્ર", "Earth": "પૃથ્વી", "Mars": "મંગળ", "Jupiter": "ગુરુ", "Saturn": "શનિ", "Uranus": "યુરેનસ", "Neptune": "નેપ્ચ્યુન", "Hydrogen": "હાઇડ્રોજન", "Carbon": "કાર્બન", "Nitrogen": "નાઇટ્રોજન", "Oxygen": "ઓક્સિજન", "Chlorine": "ક્લોરિન", "Sodium": "સોડિયમ", "Sulphur": "સલ્ફર", "Fluorine": "ફ્લોરિન", "Bromine": "બ્રોમિન", "Double bond": "દ્વિબંધ", "Triple bond": "ત્રિબંધ", "Covalent bond": "સહસંયોજક બંધ", "Bond angle": "બંધ ખૂણો", "Day side": "દિવસ બાજુ", "Night side": "રાત બાજુ", "Engine & pistons": "એન્જિન અને પિસ્ટન", "Radiator & cooling": "રેડિયેટર", "12V Battery": "બેટરી", "Wheels & rims": "પૈડાં અને રિમ", "Disc brakes": "ડિસ્ક બ્રેક", "Cabin & steering": "કેબિન અને સ્ટીયરિંગ", "Chassis body": "ચેસિસ બોડી", "LED headlights": "હેડલાઇટ્સ", "Exhaust pipe": "એક્ઝોસ્ટ", "Central dome": "મધ્ય ગુંબજ", "National flag & finial": "રાષ્ટ્રધ્વજ અને કળશ", "Pillared portico": "સ્તંભોવાળો પ્રવેશદ્વાર", "Assembly chamber": "વિધાનસભા ગૃહ", "Wing colonnades": "વિભાગીય કચેરીઓ", "Grand staircase": "ભવ્ય પગથિયાં", "Courtyard plinth": "ચોગાન", "Battery cell (+ / -)": "બેટરી સેલ (+ / -)", "Knife switch": "સ્વીચ (કળ)", "Glowing bulb & filament": "ગ્લોઇંગ બલ્બ અને ફિલામેન્ટ", "Copper wires": "તાંબાનો વાયર", "Current flow": "વિદ્યુત પ્રવાહ", "Solar heat": "સૂર્યની ગરમી", "Ocean water": "મહાસાગર", "Evaporation (vapour)": "બાષ્પીભવન", "Condensation & clouds": "વાદળ અને ઘનીભવન", "Precipitation (rain)": "વરસાદ", "Mountain river": "નદી અને પ્રવાહ", "Sunlight": "સૂર્યપ્રકાશ", "Leaf & stomata": "પર્ણ અને રંધ્રો", "Chloroplast (chlorophyll)": "હરિતકણ", "Water via roots (H₂O)": "મૂળ દ્વારા પાણી (H₂O)", "Carbon dioxide (CO₂)": "કાર્બન ડાયોક્સાઇડ", "Oxygen released (O₂)": "ઓક્સિજન (O₂)", "Main rotor blades": "મુખ્ય રોટર બ્લેડ", "Cockpit & fuselage": "કોકપિટ અને કેબિન", "Turbine cowling": "ટર્બાઇન એન્જિન", "Tail boom & anti-torque rotor": "ટેલ રોટર", "Landing skids": "લેન્ડિંગ સ્કિડ્સ", "Permanent magnet & pole piece": "કાયમી ચુંબક", "Copper voice coil": "તાંબાનું વૉઇસ કોઇલ", "Diaphragm cone & surround": "ડાયાફ્રામ શંકુ", "Open speaker basket": "સ્પીકર ફ્રેમ", "Spider suspension": "સ્પાઇડર સસ્પેન્શન", "Aerodynamic rotor blades": "રોટર બ્લેડ્સ (પાંખિયા)", "Rotor hub & spinner": "રોટર હબ", "Main shaft & gearbox": "મુખ્ય શાફ્ટ અને ગિયરબોક્સ", "Electric generator & coils": "વિદ્યુત જનરેટર", "Support tower & base": "ટાવર અને આધાર"},hi:{"Ash and gases": "राख और गैसें", "Atmosphere": "वायुमंडल", "Axis": "अक्ष", "Axle": "धुरी", "Bar magnet": "छड़ चुंबक", "Battery": "बैटरी", "Carbon brush": "कार्बन ब्रश", "Chloride ion Cl⁻": "क्लोराइड आयन Cl⁻", "Coil (armature)": "कुंडली (आर्मेचर)", "Compass": "दिक्सूचक", "Crater": "क्रेटर", "Crust": "भूपर्पटी", "Current": "विद्युत धारा", "Electron": "इलेक्ट्रॉन", "Face": "फलक", "Inner core": "आंतरिक क्रोड", "Iron filings": "लोहे का बुरादा", "Lava": "लावा", "Layers of rock": "चट्टानों की परतें", "Magma chamber": "मैग्मा कक्ष", "Magnetic field (N → S)": "चुंबकीय क्षेत्र (N → S)", "Magnetic field line": "चुंबकीय क्षेत्र रेखा", "Main vent (conduit)": "मुख्य नली", "Mantle": "मेंटल", "Moon": "चंद्रमा", "Neutron": "न्यूट्रॉन", "North pole (N)": "उत्तरी ध्रुव (N)", "North pole": "उत्तरी ध्रुव", "Nucleus": "नाभिक", "Outer core": "बाह्य क्रोड", "Proton": "प्रोटॉन", "Rings": "वलय", "Sodium ion Na⁺": "सोडियम आयन Na⁺", "South pole (S)": "दक्षिणी ध्रुव (S)", "South pole": "दक्षिणी ध्रुव", "Split ring (commutator)": "विभक्त वलय (दिक्परिवर्तक)", "Sun": "सूर्य", "Vertex": "शीर्ष", "Edge": "किनारा", "Length": "लंबाई", "Breadth": "चौड़ाई", "Height": "ऊँचाई", "Radius": "त्रिज्या", "Slant height": "तिर्यक ऊँचाई", "Base": "आधार", "Mercury": "बुध", "Venus": "शुक्र", "Earth": "पृथ्वी", "Mars": "मंगल", "Jupiter": "बृहस्पति", "Saturn": "शनि", "Uranus": "अरुण", "Neptune": "वरुण", "Hydrogen": "हाइड्रोजन", "Carbon": "कार्बन", "Nitrogen": "नाइट्रोजन", "Oxygen": "ऑक्सीजन", "Chlorine": "क्लोरीन", "Sodium": "सोडियम", "Sulphur": "सल्फर", "Fluorine": "फ्लोरीन", "Bromine": "ब्रोमीन", "Double bond": "द्विबंध", "Triple bond": "त्रिबंध", "Covalent bond": "सहसंयोजी बंध", "Bond angle": "बंध कोण", "Day side": "दिन वाला भाग", "Night side": "रात वाला भाग", "Engine & pistons": "इंजन और पिस्टन", "Radiator & cooling": "रेडिएटर", "12V Battery": "बैटरी", "Wheels & rims": "पहिये और रिम", "Disc brakes": "डिस्क ब्रेक", "Cabin & steering": "केबिन और स्टीयरिंग", "Chassis body": "चेसिस बॉडी", "LED headlights": "हेडलाइट्स", "Exhaust pipe": "एग्ज़ॉस्ट", "Central dome": "मुख्य गुंबद", "National flag & finial": "राष्ट्रीय ध्वज और कलश", "Pillared portico": "स्तंभ प्रवेश द्वार", "Assembly chamber": "विधानसभा कक्ष", "Wing colonnades": "प्रशासनिक विंग", "Grand staircase": "भव्य सीढ़ियाँ", "Courtyard plinth": "चबूतरा", "Battery cell (+ / -)": "बैटरी सेल (+ / -)", "Knife switch": "स्विच (कुंजी)", "Glowing bulb & filament": "बल्ब और फिलामेंट", "Copper wires": "ताँबे का तार", "Current flow": "विद्युत धारा", "Solar heat": "सूर्य की ऊष्मा", "Ocean water": "महासागर", "Evaporation (vapour)": "वाष्पीकरण", "Condensation & clouds": "बादल और संघनन", "Precipitation (rain)": "वर्षा (बारिश)", "Mountain river": "नदी और प्रवाह", "Sunlight": "सूर्य का प्रकाश", "Leaf & stomata": "पत्ती और रंध्र", "Chloroplast (chlorophyll)": "हरितलवक", "Water via roots (H₂O)": "जड़ों द्वारा जल (H₂O)", "Carbon dioxide (CO₂)": "कार्बन डाइऑक्साइड", "Oxygen released (O₂)": "ऑक्सीजन (O₂)", "Main rotor blades": "मुख्य रोटर ब्लेड", "Cockpit & fuselage": "कॉकपिट और केबिन", "Turbine cowling": "टर्बाइन इंजन", "Tail boom & anti-torque rotor": "टेल रोटर", "Landing skids": "लैंडिंग स्किड्स", "Permanent magnet & pole piece": "स्थायी चुंबक", "Copper voice coil": "ताँबे की वॉयस कॉइल", "Diaphragm cone & surround": "डायाफ्राम शंकु", "Open speaker basket": "स्पीकर फ्रेम", "Spider suspension": "स्पाइडर सस्पेंशन", "Aerodynamic rotor blades": "रोटर ब्लेड", "Rotor hub & spinner": "रोटर हब", "Main shaft & gearbox": "गियरबॉक्स और शाफ़्ट", "Electric generator & coils": "विद्युत जनरेटर", "Support tower & base": "टावर और आधार"}};
+const TRL={gu:{"Ash and gases": "રાખ અને વાયુઓ", "Atmosphere": "વાતાવરણ", "Axis": "ધરી", "Axle": "ધરી (શાફ્ટ)", "Bar magnet": "ગજિયો ચુંબક", "Battery": "બેટરી", "Carbon brush": "કાર્બન બ્રશ", "Chloride ion Cl⁻": "ક્લોરાઇડ આયન Cl⁻", "Coil (armature)": "ગૂંચળું (આર્મેચર)", "Compass": "હોકાયંત્ર", "Crater": "જ્વાળામુખ", "Crust": "પોપડો", "Current": "વિદ્યુતપ્રવાહ", "Electron": "ઇલેક્ટ્રોન", "Face": "સપાટી", "Inner core": "આંતરિક કેન્દ્ર", "Iron filings": "લોખંડનો ભૂકો", "Lava": "લાવા", "Layers of rock": "ખડકનાં સ્તરો", "Magma chamber": "મેગ્મા કોઠી", "Magnetic field (N → S)": "ચુંબકીય ક્ષેત્ર (N → S)", "Magnetic field line": "ચુંબકીય ક્ષેત્રરેખા", "Main vent (conduit)": "મુખ્ય નળી", "Mantle": "પ્રાવરણ", "Moon": "ચંદ્ર", "Neutron": "ન્યુટ્રોન", "North pole (N)": "ઉત્તર ધ્રુવ (N)", "North pole": "ઉત્તર ધ્રુવ", "Nucleus": "ન્યુક્લિયસ", "Outer core": "બાહ્ય કેન્દ્ર", "Proton": "પ્રોટોન", "Rings": "વલયો", "Sodium ion Na⁺": "સોડિયમ આયન Na⁺", "South pole (S)": "દક્ષિણ ધ્રુવ (S)", "South pole": "દક્ષિણ ધ્રુવ", "Split ring (commutator)": "વિભાજિત વલય (કૉમ્યુટેટર)", "Sun": "સૂર્ય", "Vertex": "શિરોબિંદુ", "Edge": "ધાર", "Length": "લંબાઈ", "Breadth": "પહોળાઈ", "Height": "ઊંચાઈ", "Radius": "ત્રિજ્યા", "Slant height": "ત્રાંસી ઊંચાઈ", "Base": "પાયો", "Mercury": "બુધ", "Venus": "શુક્ર", "Earth": "પૃથ્વી", "Mars": "મંગળ", "Jupiter": "ગુરુ", "Saturn": "શનિ", "Uranus": "યુરેનસ", "Neptune": "નેપ્ચ્યુન", "Hydrogen": "હાઇડ્રોજન", "Carbon": "કાર્બન", "Nitrogen": "નાઇટ્રોજન", "Oxygen": "ઓક્સિજન", "Chlorine": "ક્લોરિન", "Sodium": "સોડિયમ", "Sulphur": "સલ્ફર", "Fluorine": "ફ્લોરિન", "Bromine": "બ્રોમિન", "Double bond": "દ્વિબંધ", "Triple bond": "ત્રિબંધ", "Covalent bond": "સહસંયોજક બંધ", "Bond angle": "બંધ ખૂણો", "Day side": "દિવસ બાજુ", "Night side": "રાત બાજુ", "Engine & pistons": "એન્જિન અને પિસ્ટન", "Radiator & cooling": "રેડિયેટર", "12V Battery": "બેટરી", "Wheels & rims": "પૈડાં અને રિમ", "Disc brakes": "ડિસ્ક બ્રેક", "Cabin & steering": "કેબિન અને સ્ટીયરિંગ", "Chassis body": "ચેસિસ બોડી", "LED headlights": "હેડલાઇટ્સ", "Exhaust pipe": "એક્ઝોસ્ટ", "Central dome": "મધ્ય ગુંબજ", "National flag & finial": "રાષ્ટ્રધ્વજ અને કળશ", "Pillared portico": "સ્તંભોવાળો પ્રવેશદ્વાર", "Assembly chamber": "વિધાનસભા ગૃહ", "Wing colonnades": "વિભાગીય કચેરીઓ", "Grand staircase": "ભવ્ય પગથિયાં", "Courtyard plinth": "ચોગાન", "Battery cell (+ / -)": "બેટરી સેલ (+ / -)", "Knife switch": "સ્વીચ (કળ)", "Glowing bulb & filament": "ગ્લોઇંગ બલ્બ અને ફિલામેન્ટ", "Copper wires": "તાંબાનો વાયર", "Current flow": "વિદ્યુત પ્રવાહ", "Solar heat": "સૂર્યની ગરમી", "Ocean water": "મહાસાગર", "Evaporation (vapour)": "બાષ્પીભવન", "Condensation & clouds": "વાદળ અને ઘનીભવન", "Precipitation (rain)": "વરસાદ", "Mountain river": "નદી અને પ્રવાહ", "Sunlight": "સૂર્યપ્રકાશ", "Leaf & stomata": "પર્ણ અને રંધ્રો", "Chloroplast (chlorophyll)": "હરિતકણ", "Water via roots (H₂O)": "મૂળ દ્વારા પાણી (H₂O)", "Carbon dioxide (CO₂)": "કાર્બન ડાયોક્સાઇડ", "Oxygen released (O₂)": "ઓક્સિજન (O₂)", "Main rotor blades": "મુખ્ય રોટર બ્લેડ", "Cockpit & fuselage": "કોકપિટ અને કેબિન", "Turbine cowling": "ટર્બાઇન એન્જિન", "Tail boom & anti-torque rotor": "ટેલ રોટર", "Landing skids": "લેન્ડિંગ સ્કિડ્સ", "Permanent magnet & pole piece": "કાયમી ચુંબક", "Copper voice coil": "તાંબાનું વૉઇસ કોઇલ", "Diaphragm cone & surround": "ડાયાફ્રામ શંકુ", "Open speaker basket": "સ્પીકર ફ્રેમ", "Spider suspension": "સ્પાઇડર સસ્પેન્શન", "Aerodynamic rotor blades": "રોટર બ્લેડ્સ (પાંખિયા)", "Rotor hub & spinner": "રોટર હબ", "Main shaft & gearbox": "મુખ્ય શાફ્ટ અને ગિયરબોક્સ", "Electric generator & coils": "વિદ્યુત જનરેટર", "Support tower & base": "ટાવર અને આધાર", "Positive cap (+)": "ધન કેપ (+)", "Carbon graphite rod": "કાર્બન સળિયો", "Electrolyte paste": "ઇલેક્ટ્રોલાઇટ પેસ્ટ", "Zinc outer casing (−)": "ઝીંક પાત્ર (−)", "Electron flow": "ઇલેક્ટ્રોન પ્રવાહ", "Grooved pulley wheel": "ખાંચવાળી ગરગડી", "Axle & support frame": "ધરી અને ફ્રેમ", "Rope (tension)": "દોરડું", "Load (weight)": "ભાર", "Effort force": "પ્રયત્ન બળ", "Fulcrum (pivot)": "આધારબિંદુ", "Lever arm (beam)": "ઉચ્ચાલન દંડ", "Load weight": "ભાર", "Roots (water absorption)": "મૂળ (પાણી)", "Stem (xylem transport)": "પ્રકાંડ (થડ)", "Leaves (photosynthesis)": "પાંદડાં", "Flower (petals & stamen)": "ફૂલ અને પુંકેસર"},hi:{"Ash and gases": "राख और गैसें", "Atmosphere": "वायुमंडल", "Axis": "अक्ष", "Axle": "धुरी", "Bar magnet": "छड़ चुंबक", "Battery": "बैटरी", "Carbon brush": "कार्बन ब्रश", "Chloride ion Cl⁻": "क्लोराइड आयन Cl⁻", "Coil (armature)": "कुंडली (आर्मेचर)", "Compass": "दिक्सूचक", "Crater": "क्रेटर", "Crust": "भूपर्पटी", "Current": "विद्युत धारा", "Electron": "इलेक्ट्रॉन", "Face": "फलक", "Inner core": "आंतरिक क्रोड", "Iron filings": "लोहे का बुरादा", "Lava": "लावा", "Layers of rock": "चट्टानों की परतें", "Magma chamber": "मैग्मा कक्ष", "Magnetic field (N → S)": "चुंबकीय क्षेत्र (N → S)", "Magnetic field line": "चुंबकीय क्षेत्र रेखा", "Main vent (conduit)": "मुख्य नली", "Mantle": "मेंटल", "Moon": "चंद्रमा", "Neutron": "न्यूट्रॉन", "North pole (N)": "उत्तरी ध्रुव (N)", "North pole": "उत्तरी ध्रुव", "Nucleus": "नाभिक", "Outer core": "बाह्य क्रोड", "Proton": "प्रोटॉन", "Rings": "वलय", "Sodium ion Na⁺": "सोडियम आयन Na⁺", "South pole (S)": "दक्षिणी ध्रुव (S)", "South pole": "दक्षिणी ध्रुव", "Split ring (commutator)": "विभक्त वलय (दिक्परिवर्तक)", "Sun": "सूर्य", "Vertex": "शीर्ष", "Edge": "किनारा", "Length": "लंबाई", "Breadth": "चौड़ाई", "Height": "ऊँचाई", "Radius": "त्रिज्या", "Slant height": "तिर्यक ऊँचाई", "Base": "आधार", "Mercury": "बुध", "Venus": "शुक्र", "Earth": "पृथ्वी", "Mars": "मंगल", "Jupiter": "बृहस्पति", "Saturn": "शनि", "Uranus": "अरुण", "Neptune": "वरुण", "Hydrogen": "हाइड्रोजन", "Carbon": "कार्बन", "Nitrogen": "नाइट्रोजन", "Oxygen": "ऑक्सीजन", "Chlorine": "क्लोरीन", "Sodium": "सोडियम", "Sulphur": "सल्फर", "Fluorine": "फ्लोरीन", "Bromine": "ब्रोमीन", "Double bond": "द्विबंध", "Triple bond": "त्रिबंध", "Covalent bond": "सहसंयोजी बंध", "Bond angle": "बंध कोण", "Day side": "दिन वाला भाग", "Night side": "रात वाला भाग", "Engine & pistons": "इंजन और पिस्टन", "Radiator & cooling": "रेडिएटर", "12V Battery": "बैटरी", "Wheels & rims": "पहिये और रिम", "Disc brakes": "डिस्क ब्रेक", "Cabin & steering": "केबिन और स्टीयरिंग", "Chassis body": "चेसिस बॉडी", "LED headlights": "हेडलाइट्स", "Exhaust pipe": "एग्ज़ॉस्ट", "Central dome": "मुख्य गुंबद", "National flag & finial": "राष्ट्रीय ध्वज और कलश", "Pillared portico": "स्तंभ प्रवेश द्वार", "Assembly chamber": "विधानसभा कक्ष", "Wing colonnades": "प्रशासनिक विंग", "Grand staircase": "भव्य सीढ़ियाँ", "Courtyard plinth": "चबूतरा", "Battery cell (+ / -)": "बैटरी सेल (+ / -)", "Knife switch": "स्विच (कुंजी)", "Glowing bulb & filament": "बल्ब और फिलामेंट", "Copper wires": "ताँबे का तार", "Current flow": "विद्युत धारा", "Solar heat": "सूर्य की ऊष्मा", "Ocean water": "महासागर", "Evaporation (vapour)": "वाष्पीकरण", "Condensation & clouds": "बादल और संघनन", "Precipitation (rain)": "वर्षा (बारिश)", "Mountain river": "नदी और प्रवाह", "Sunlight": "सूर्य का प्रकाश", "Leaf & stomata": "पत्ती और रंध्र", "Chloroplast (chlorophyll)": "हरितलवक", "Water via roots (H₂O)": "जड़ों द्वारा जल (H₂O)", "Carbon dioxide (CO₂)": "कार्बन डाइऑक्साइड", "Oxygen released (O₂)": "ऑक्सीजन (O₂)", "Main rotor blades": "मुख्य रोटर ब्लेड", "Cockpit & fuselage": "कॉकपिट और केबिन", "Turbine cowling": "टर्बाइन इंजन", "Tail boom & anti-torque rotor": "टेल रोटर", "Landing skids": "लैंडिंग स्किड्स", "Permanent magnet & pole piece": "स्थायी चुंबक", "Copper voice coil": "ताँबे की वॉयस कॉइल", "Diaphragm cone & surround": "डायाफ्राम शंकु", "Open speaker basket": "स्पीकर फ्रेम", "Spider suspension": "स्पाइडर सस्पेंशन", "Aerodynamic rotor blades": "रोटर ब्लेड", "Rotor hub & spinner": "रोटर हब", "Main shaft & gearbox": "गियरबॉक्स और शाफ़्ट", "Electric generator & coils": "विद्युत जनरेटर", "Support tower & base": "टावर और आधार", "Positive cap (+)": "धन कैप (+)", "Carbon graphite rod": "कार्बन छड़", "Electrolyte paste": "इलेक्ट्रोलाइट पेस्ट", "Zinc outer casing (−)": "ज़िंक पात्र (−)", "Electron flow": "विद्युत प्रवाह", "Grooved pulley wheel": "खाँचेदार पहिया", "Axle & support frame": "धुरी और फ़्रेम", "Rope (tension)": "रस्सी", "Load (weight)": "भार", "Effort force": "प्रयास बल", "Fulcrum (pivot)": "आलंब", "Lever arm (beam)": "उत्तोलक दंड", "Load weight": "भार", "Roots (water absorption)": "जड़ें (जल)", "Stem (xylem transport)": "तना", "Leaves (photosynthesis)": "पत्तियाँ", "Flower (petals & stamen)": "फूल और पुंकेसर"}};
 const SCRIPT={gu:/[\u0A80-\u0AFF]/,hi:/[\u0900-\u097F]/};
 function pickLabel(ai,en,k,lang){const tr=lang&&TRL[lang]?TRL[lang][en]:null;const ok=s=>s&&(!SCRIPT[lang]||SCRIPT[lang].test(s)||!/[A-Za-z]{3,}/.test(s));if(ok(ai))return ai;if(tr)return tr;return ai||en||k}
 export function buildLive3D(spec){const f=PRESETS[spec?.preset];if(!f)throw new Error("unknown preset "+spec?.preset);const c=Ctx(spec);const out=f(spec,c);

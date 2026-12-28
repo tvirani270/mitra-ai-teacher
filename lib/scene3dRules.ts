@@ -49,6 +49,14 @@ const LBL:Record<string,Record<"gu"|"hi",Record<string,string>>>={
   hi:{magnet:"स्थायी चुंबक",coil:"ताँबे की वॉयस कॉइल",cone:"डायाफ्राम शंकु",basket:"स्पीकर फ्रेम",spider:"स्पाइडर सस्पेंशन"}},
  wind_turbine:{gu:{blades:"રોટર બ્લેડ્સ (પાંખિયા)",hub:"રોટર હબ",gearbox:"ગિયરબોક્સ અને શાફ્ટ",generator:"જનરેટર અને કોઇલ",tower:"ટાવર અને આધાર"},
   hi:{blades:"रोटर ब्लेड",hub:"रोटर हब",gearbox:"गियरबॉक्स और शाफ़्ट",generator:"विद्युत जनरेटर",tower:"टावर और आधार"}},
+ battery:{gu:{casing:"ઝીંક પાત્ર (−)",rod:"કાર્બન સળિયો (+)",cap:"પિત્તળ કેપ (+)",paste:"ઇલેક્ટ્રોલાઇટ પેસ્ટ",current:"ઇલેક્ટ્રોન પ્રવાહ"},
+  hi:{casing:"ज़िंक पात्र (−)",rod:"कार्बन छड़ (+)",cap:"पीतल कैप (+)",paste:"इलेक्ट्रोलाइट पेस्ट",current:"विद्युत प्रवाह"}},
+ pulley:{gu:{wheel:"ખાંચવાળી ગરગડી",axle:"ધરી અને ફ્રેમ",rope:"દોરડું",load:"ભાર (વજન)",effort:"પ્રયત્ન બળ"},
+  hi:{wheel:"खाँचेदार पहिया",axle:"धुरी और फ़्रेम",rope:"रस्सी",load:"भार",effort:"प्रयास बल"}},
+ lever:{gu:{fulcrum:"આધારબિંદુ (ફલ્ક્રમ)",beam:"ઉચ્ચાલન દંડ",load:"ભાર",effort:"પ્રયત્ન બળ"},
+  hi:{fulcrum:"आलंब",beam:"उत्तोलक दंड",load:"भार",effort:"प्रयास बल"}},
+ plant:{gu:{roots:"મૂળ (પાણી શોષણ)",stem:"પ્રકાંડ (થડ)",leaves:"પાંદડાં",flower:"ફૂલ અને પુંકેસર"},
+  hi:{roots:"जड़ें (जल)",stem:"तना",leaves:"पत्तियाँ",flower:"फूल और पुंकेसर"}},
 };
 const TITLE:Record<string,Record<L3,string>>={
  planet:{en:"Earth: rotation, day and night",gu:"પૃથ્વીનું ધરીભ્રમણ: દિવસ અને રાત",hi:"पृथ्वी का घूर्णन: दिन और रात"},
@@ -74,6 +82,10 @@ const TITLE:Record<string,Record<L3,string>>={
  submarine:{en:"Submarine & Buoyancy",gu:"સબમરીન (બૅલાસ્ટ ટાંકી)",hi:"पनडुब्बी (बैलास्ट टैंक)"},
  speaker:{en:"Loudspeaker (Voice Coil)",gu:"લાઉડસ્પીકર (વૉઇસ કોઇલ)",hi:"लाउडस्पीकर (वॉयस कॉइल)"},
  wind_turbine:{en:"Wind Turbine & Generator",gu:"પવનચક્કી (વિન્ડ ટર્બાઇન)",hi:"पवन टरबाइन और जनरेटर"},
+ battery:{en:"Dry Cell Battery (Cutaway)",gu:"સૂકો વિદ્યુત કોષ (બેટરી)",hi:"शुष्क सेल (बैटरी)"},
+ pulley:{en:"Simple Pulley Mechanism",gu:"ગરગડી (પુલી)",hi:"घिरनी (पुली)"},
+ lever:{en:"First-Class Lever",gu:"ઉચ્ચાલન (લીવર)",hi:"उत्तोलक (लीवर)"},
+ plant:{en:"Flowering Plant Anatomy",gu:"ફૂલછોડની રચના",hi:"पुष्पीय पौधे की संरचना"},
 };
 const ELNAME:[RegExp,string][]=[[/hydrogen|હાઇડ્રોજન|हाइड्रोजन/,"H"],[/helium|હિલિયમ|हीलियम/,"He"],[/lithium|લિથિયમ|लिथियम/,"Li"],[/beryllium/,"Be"],[/boron|બોરોન|बोरॉन/,"B"],[/carbon|કાર્બન|कार्बन/,"C"],[/nitrogen|નાઇટ્રોજન|नाइट्रोजन/,"N"],[/oxygen|ઓક્સિજન|ऑक्सीजन/,"O"],[/fluorine|ફ્લોરિન|फ्लोरीन/,"F"],[/neon|નિયોન|नियॉन/,"Ne"],
  [/sodium|સોડિયમ|सोडियम/,"Na"],[/magnesium|મેગ્નેશિયમ|मैग्नीशियम/,"Mg"],[/alumin|એલ્યુમિનિયમ|एल्युमिनियम/,"Al"],[/silicon|સિલિકોન|सिलिकॉन/,"Si"],[/phosphorus|ફોસ્ફરસ|फॉस्फोरस/,"P"],[/sulph|sulfur|સલ્ફર|गंधक|सल्फर/,"S"],[/chlorine|ક્લોરિન|क्लोरीन/,"Cl"],[/argon|આર્ગોન|आर्गन/,"Ar"],[/potassium|પોટેશિયમ|पोटैशियम/,"K"],[/calcium|કેલ્શિયમ|कैल्शियम/,"Ca"]];
@@ -99,6 +111,10 @@ function ruleScene0(q:string,topic:string,language?:string):RuleSpec|null{
  else if(/\bsubmarines?\b|ballast\s+tank|સબમરીન|पनडुब्बी/.test(t))preset="submarine";
  else if(/\b(loud ?speakers?|speakers?|voice coil|diaphragm cone)\b|લાઉડ ?સ્પીકર|સ્પીકર|लाउड ?स्पीकर|स्पीकर/.test(t))preset="speaker";
  else if(/\bwind\s+turbines?\b|\bwindmills?\b|પવન ?ચક્કી|વિન્ડ ?ટર્બાઇન|पवन ?चक्की|पवन ?टरबाइन/.test(t))preset="wind_turbine";
+ else if(/\b(dry cell|galvanic cell|voltaic cell|electric cell|batter(?:y|ies))\b|બેટરી|વિદ્યુત ?કોષ|બૅટરી|बैटरी|विद्युत ?सेल|शुष्क सेल/.test(t))preset="battery";
+ else if(/\bpulleys?\b|ગરગડી|પુલી|घिरनी|पुली/.test(t))preset="pulley";
+ else if(/\blevers?\b|fulcrum|see-?saw|ઉચ્ચાલન|લીવર|उत्तोलक|लीवर/.test(t))preset="lever";
+ else if(/\b(flowering plants?|parts of (a )?plant|plant anatomy|flower structure|rose plant|pistil|stamen)\b|ફૂલછોડ|છોડના ભાગ|પુષ્પ|पौधे के भाग|पुष्पीय पौध/.test(t))preset="plant";
  else if(/\bbohr|atomic (structure|model)|structure of (an? )?atom|electron(ic)? (shells?|config\w*|arrangement|distribution)|valency|પરમાણુ(ની| નું)? (રચના|બંધારણ|મોડેલ)|ઇલેક્ટ્રોન (રચના|વિતરણ)|परमाणु (की )?(संरचना|मॉडल)|इलेक्ट्रॉन (विन्यास|वितरण)/.test(t)){preset="bohr_atom";
   const e=ELNAME.find(([re])=>re.test(t));params={element:e?e[1]:"C"}}
  else if(/water molecule|molecule of water|\bh2o\b|પાણીના અણુ|પાણીનો અણુ|जल (का )?अणु|पानी (का )?अणु/.test(t)){preset="molecule";params={formula:"H2O"}}

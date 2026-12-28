@@ -6,14 +6,14 @@ export const TOPIC_RX:[string,RegExp][]=[
  ["skeleton",/skeleton|skeletal|bones?\b|કંકાલ|હાડક|कंकाल|हड्डी/i],["neuron",/neuron|nerve cell|nervous system|ચેતાકોષ|ચેતાતંત્ર|तंत्रिका/i],["blood",/blood cell|\brbc|\bwbc|platelet|રક્તકણ|रक्त कोशिका/i],
  ["virus",/\bvirus\w*|corona|વાઇરસ|विषाणु|वायरस/i],["plantcell",/plant cell|વનસ્પતિ કોષ|पादप कोशिका/i],["dna",/\bdna\b|double helix|\bgenes?\b|\bgenetics?\b|ડીએનએ|डीएनए|જનીન|जीन/i],
  ["solarpanel",/solar (panel|cell|energy)|સૌર|सौर (ऊर्जा|पैनल)/i],["battery",/battery|electric cell|dry cell|\bcells? and|બેટરી|बैटरी|विद्युत सेल/i],
- ["cell",/\bcells?\b|કોષ|कोशिका/i],["generator",/generator|dynamo|electromagnetic induction|જનરેટર|जनित्र|जनरेटर/i],["motor",/motor|મોટર|मोटर/i],
+ ["cell",/\bcells?\b|કોષ|कोशिका/i],["generator",/generator|dynamo|electromagnetic induction|જનરેટર|जनित्र|जनरेटर/i],["motor",/\bmotor\b(?! (neuron|nerve|skill|vehicle|car|cycle|bike))|electric motor|dc motor|વિદ્યુત મોટર|મોટર(?!\s*કાર)|विद्युत मोटर|मोटर(?!\s*कार)/i],
  ["magnet",/magnet|ચુંબક|चुंबक/i],["pulley",/pulley|ગરગડી|घिरनी/i],["lever",/lever|fulcrum|see-?saw|ઉચ્ચાલન|उत्तोलक/i],
  ["solar",/solar system|planets?\b|સૂર્યમંડળ|ગ્રહો|सौर मंडल|सौरमंडल|ग्रह/i],["earth",/earth|globe|rotation|revolution|day and night|seasons|પૃથ્વી|ઋતુ|पृथ्वी|ऋतु/i],
  ["atom",/\batoms?\b|electron|proton|પરમાણુ|परमाणु/i],["plant",/photosynth|\bplants?\b|\bflower|\bleaf|leaves|પ્રકાશસંશ્લેષણ|છોડ|પાંદડ|ફૂલ|प्रकाश संश्लेषण|पौध|पत्ती|फूल/i],
  ["microscope",/microscope|સૂક્ષ્મદર્શક|माइक्रोस्कोप|सूक्ष्मदर्शी/i],["telescope",/telescope|દૂરબીન|दूरबीन/i],["volcano",/volcan|જ્વાળામુખી|ज्वालामुखी/i],
  ["windturbine",/wind (turbine|mill|energy)|windmill|પવનચક્કી|पवन चक्की/i],
  ["engine",/car engine|internal combustion|\bpiston\b|cylinder engine|\bengines?\b|એન્જિન|પિસ્ટન|इंजन|पिस्टन/i],
- ["car",/\bcars?\b|automobile|vehicle|sedan|sports car|કાર|મોટરકાર|વાહન|कार|वाहन/i],
+ ["car",/\bcars?\b|automobile|vehicle|sedan|sports car|jeep|suv|hatchback|કાર|મોટર ?કાર|ગાડી|વાહન|कार|गाड़ी|वाहन/i],
  ["airplane",/airplane|aeroplane|aircraft|jet engine|boeing|\bflight\b|વિમાન|પ્લેન|विमान|हवाई जहाज/i],
  ["rocket",/rocket|spacecraft|launch vehicle|pslv|gslv|રોકેટ|અવકાશયાન|रॉकेट|अंतरिक्ष यान/i],
  ["tajmahal",/taj\s*mahal|તાજ\s*મહેલ|તાજમહેલ|ताज\s*महल|ताजमहल/i],
@@ -37,7 +37,7 @@ export const TOPIC_RX:[string,RegExp][]=[
  ["ship",/\bships?\b|naval vessel|ocean liner|steamship|cargo ship|sailboat|જહાજ|નાવ|जहाज़|जहाज|नौका/i]];
 
 // Topics whose animated 3D hero presets in kit3d.js replace the older static .glb asset:
-const NOT_REALISTIC=new Set(["volcano","motor","solar","earth","atom"]);
+const NOT_REALISTIC=new Set(["volcano","motor","solar","earth","atom","battery","pulley","lever","plant"]);
 /** A question about a whole SYSTEM must not be shown as one organ (nervous system != one neuron, excretory system != one kidney). Only these models show a whole system. */
 export const SYSTEM_OK=new Set(["body","digestive","skeleton","lungs"]);
 export const SYSTEMY=/\bsystems?\b|તંત્ર|तंत्र|\bour body\b|human body|શરીર|शरीर/i;

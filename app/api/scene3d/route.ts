@@ -31,6 +31,12 @@ const KEYS:Record<string,string[]>={
  helicopter:["rotor","cabin","engine","tail_boom","skids"],
  camera:["body","lens","shutter","viewfinder"],
  submarine:["hull","ballast","tower","propeller"],
+ speaker:["magnet","coil","cone","basket","spider"],
+ wind_turbine:["blades","hub","gearbox","generator","tower"],
+ battery:["casing","rod","cap","paste","current"],
+ pulley:["wheel","axle","rope","load","effort"],
+ lever:["fulcrum","beam","load","effort"],
+ plant:["roots","stem","leaves","flower"],
 };
 const PLANETS=["mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"];
 const ELEMENTS=["H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca"];
@@ -44,7 +50,7 @@ function moleculeOk(atoms:{el:string,pos:number[]}[],bonds:number[][]){const n=a
  const seen=new Set([0]);let ch=true;while(ch){ch=false;for(const [i,j] of bonds){if(seen.has(i)!==seen.has(j)){seen.add(i);seen.add(j);ch=true}}}return seen.size===n}
 const FORMULAS=["H2O","CO2","CH4","NH3","O2","N2","H2","HCl","CO","NaCl"];
 const SHAPES=["cube","cuboid","cylinder","cone","sphere","hemisphere","pyramid","prism","frustum"];
-const CUSTOM_TYPES=new Set(["box","rbox","cylinder","sphere","dome","cone","torus","arch","lathe","extrude","tube","terrain"]);
+const CUSTOM_TYPES=new Set(["box","rbox","openbox","wheel","gear","spring","propeller","cylinder","sphere","dome","cone","torus","arch","lathe","extrude","tube","terrain"]);
 const CUSTOM_MATS=new Set(["painted","plastic","steel","silver","darksteel","copper","brass","gold","sandstone","marble","wood","glass","acrylic","rubber","foliage","emissive"]);
 const CUSTOM_TEX=new Set(["wood","brick","stone","brushed","carbon","grass","water","circuit","screen","bark"]);
 
@@ -67,22 +73,28 @@ First, check if a built-in hero animated 3D preset matches directly:
 - helicopter: Detailed rotorcraft with teardrop canopy cabin, spinning main rotor, tail boom & skids.
 - camera: Detailed DSLR camera with sculpted grip, telephoto lathe barrel, glass element, pentaprism, shutter & sensor.
 - submarine: Streamlined hull with cutaway translucent ballast tanks, conning tower, periscope & spinning propeller.
+- battery: Cutaway dry cell showing zinc casing, electrolyte paste, carbon rod, positive brass cap & electron flow.
+- pulley: Gantry stand with spinning grooved wheel, taut rope, lifting load weight & effort arrow.
+- lever: Balanced beam pivoting on a triangular fulcrum with load weight & effort arrow.
+- plant: Potted flowering plant showing roots, xylem water transport, leaves & bloom.
+- speaker, wind_turbine: Cutaway loudspeaker & wind turbine generator.
 - car, vidhansabha, taj_mahal, rocket, airplane: Hero engineering/architectural scenes.
 - solid: Maths 3D solid (params.shape one of ${SHAPES.join("|")}).
 
-- custom_3d: For EVERY OTHER physical object, biological organism/anatomy, machine, landmark, musical instrument, laboratory apparatus, vehicle, or spatial science phenomenon!
-  CRITICAL QUALITY & COORDINATE RULES — output STRICT valid JSON with double-quoted keys ONLY! Build an unmistakable, open/cutaway realistic 3D object using **10 to 28 cleanly aligned parts**:
-  1. COORDINATE & AXIS RULES (STANDARD THREE.JS — READ CAREFULLY!):
+- custom_3d: For EVERY OTHER physical object, vehicle (bicycle/motorcycle/tractor/bus), machine, anatomy, or apparatus!
+  CRITICAL QUALITY & COMPOSITE PART RULES — output STRICT valid JSON with double-quoted keys ONLY! Build a clean, realistic open/cutaway 3D object using **10 to 26 aligned parts**:
+  1. USE SPECIALIZED MECHANICAL TYPES (NEVER FAKE WHEELS OR SOLID ENCLOSURES!):
+     - "wheel": COMPLETE upright vertical tire + alloy rim + spokes + brake disc! ALWAYS use "type":"wheel" for ANY vehicle/bicycle/motorcycle/tractor/bus wheel! Set "r" (radius, keep center "y"=r so bottom touches ground!), "w" (width), "axis":"z" when vehicle length runs along X OR "axis":"x" when vehicle length runs along Z, and optional "spokes":6. NEVER build vehicle wheels out of cylinder + torus!
+     - "openbox": Hollow cutaway housing/cabin (floor + back + left wall + roof, wide open to front-right camera)! ALWAYS use "type":"openbox" (or "mat":"glass") for buses, cabins, refrigerators, engines, or housings containing seats/stairs/pistons/batteries — NEVER seal internals inside opaque "box"/"rbox"!
+     - "gear" ("r","h","teeth","axis":"x"|"y"|"z"), "spring" ("r","h","turns","t","axis"), "propeller" ("r","blades","axis") for mechanical parts!
+  2. BASIC COORDINATES (THREE.JS):
      - +Y is UP, +X is right, +Z is front toward the viewer.
-     - "cylinder", "cone", and "lathe" have symmetry around +Y (standing upright vertically; set "rx":90 to point along +Z, or "rz":90 to point along +X).
-     - "torus" stands upright in the XY plane facing +Z by default (keep "rx":0 for vertical wheels, rims, speaker surrounds facing +Z; add "rx":90 when lying flat horizontal in the XZ ground plane).
-     - NEVER seal internal parts inside an opaque outer cylinder or box shell! If an outer housing/casing/stator/shroud surrounds inner parts (turbine blades, generator coils, pistons, magnets, internal gears), NEVER output a full 360 cylinder (arc 6.28)! ALWAYS give EVERY outer shell BOTH "openEnded":true AND "arc":3.9 (open front cutaway facing camera) OR use "color":"glass" so internal spinning blades, copper windings, and shafts are completely unobstructed and clearly visible from the front-right 3/4 view!
-  2. CUTAWAY VISIBILITY & SILHOUETTES:
-     - Whenever internal mechanisms sit inside an outer housing/cone/housing ("voice coil inside speaker", "blades inside turbine casing", "roots in pot"), set "arc":4.1 (235-degree cutaway!) on outer "lathe"/"cylinder", OR tilt the open throat toward +Z ("rx":65), AND set "openEnded":true on open hollow cylinders. Never close a hollow "lathe" back to r=0 at the mouth!
-     - Use "lathe" for funnels/turbines/horns/vessels, curved "extrude" with "bevel":true for contours/wings/frames, and "terrain" for landscapes.
-  3. LAYERED HARDWARE & TEXTURES: Add base stands ("rbox" with "tex":"wood"|"brushed"|"stone"|"carbon"), repeated turbine blades/spokes/bolts ("radialN"+"radialR" or "repeatN"+"repeatStep"), copper windings ("copper"), brass fittings ("brass"), steel axles ("steel"), dark magnets/chassis ("darksteel"), clear covers ("glass"), and wires/pipes ("tube").
-  4. VALID JSON EXAMPLE (10-part cutaway Loudspeaker — note flat "rx":90 torus rim, cutaway "arc":4.1 cone exposing inner copper voice coil & magnet, tilted forward):
-     "params":{"shapes":[{"type":"rbox","mat":"wood","tex":"wood","x":0,"y":0.12,"z":0,"w":2.2,"h":0.24,"d":1.6,"partKey":"base","partLabel":"Base platform"},{"type":"cylinder","mat":"darksteel","x":0,"y":0.5,"z":-0.1,"r":0.55,"h":0.45,"rx":75,"partKey":"magnet","partLabel":"Permanent magnet"},{"type":"cylinder","mat":"copper","x":0,"y":0.8,"z":0.15,"r":0.26,"h":0.5,"openEnded":true,"rx":75,"partKey":"coil","partLabel":"Copper voice coil"},{"type":"lathe","mat":"plastic","color":"#2b3445","x":0,"y":1.1,"z":0.42,"rx":75,"arc":4.2,"pts":[[0.26,0],[0.55,0.28],[1.05,0.85]],"partKey":"cone","partLabel":"Diaphragm cone"},{"type":"torus","mat":"rubber","x":0,"y":1.35,"z":1.2,"R":1.05,"r":0.06,"rx":75,"partKey":"surround","partLabel":"Flexible surround"},{"type":"dome","mat":"darksteel","x":0,"y":0.95,"z":0.35,"r":0.26,"rx":75,"partKey":"dustcap","partLabel":"Dust cap"},{"type":"tube","mat":"copper","pts":[[-0.8,0.25,0.1],[-0.45,0.55,0.1],[-0.2,0.75,0.12]],"r":0.025,"mirrorX":true,"partKey":"leads","partLabel":"Audio signal leads"}]}
+     - "cylinder", "cone", "lathe" align around +Y vertical by default (set "rx":90 to point along +Z, or "rz":90 to point along +X).
+     - "torus" stands upright in XY facing +Z by default (set "rx":90 ONLY to lie flat horizontal on ground XZ).
+     - For outer cylindrical shrouds/casings around internal rotors/coils, set BOTH "openEnded":true AND "arc":3.9 (or "mat":"glass").
+  3. SHORT LABELS ONLY (<= 24 chars, NEVER sentences!): Every "partLabel" and "labels[].text" MUST be a short 2–3 word noun phrase (e.g. "Front wheel", "Drive chain", "Steel frame") and NEVER repeat the same label on two parts!
+  4. VALID JSON EXAMPLE (Cutaway Bicycle using "wheel" + "gear" + "tube" — note "axis":"z" on upright wheels facing sideways along X):
+     "params":{"shapes":[{"type":"wheel","x":-0.95,"y":0.42,"z":0,"r":0.42,"w":0.08,"spokes":8,"axis":"z","partKey":"rear_wheel","partLabel":"Rear wheel"},{"type":"wheel","x":0.95,"y":0.42,"z":0,"r":0.42,"w":0.08,"spokes":8,"axis":"z","partKey":"front_wheel","partLabel":"Front wheel"},{"type":"gear","mat":"steel","x":0,"y":0.42,"z":0.06,"r":0.16,"h":0.04,"teeth":14,"axis":"z","partKey":"chainring","partLabel":"Pedal crankset"},{"type":"tube","mat":"painted","color":"#e53935","r":0.035,"pts":[[-0.95,0.42,0],[-0.25,0.92,0],[0.78,0.92,0],[0,0.42,0],[-0.95,0.42,0]],"partKey":"frame","partLabel":"Tubular frame"},{"type":"tube","mat":"steel","r":0.03,"pts":[[0.95,0.42,0],[0.75,1.08,0],[0.75,1.15,-0.25],[0.75,1.15,0.25]],"partKey":"handle","partLabel":"Handlebar & fork"},{"type":"rbox","mat":"rubber","x":-0.28,"y":1.06,"z":0,"w":0.28,"h":0.08,"d":0.16,"partKey":"seat","partLabel":"Saddle seat"},{"type":"tube","mat":"brass","r":0.018,"pts":[[0,0.56,0.06],[-0.95,0.50,0.06],[-0.95,0.34,0.06],[0,0.28,0.06]],"closed":true,"partKey":"chain","partLabel":"Drive chain"}]}
      Keep base around y >= 0, size within [-2.5, 2.5] in X/Z, height 0..3.6 in Y. Include 4–7 partKey/partLabel pins (in ${lang}).
 Only set use3d=false for non-physical abstract topics better taught without a 3D mesh (grammar, poetry, pure arithmetic/algebra equations, historical timelines/wars/treaties, political concepts, or numeric pH/reaction-equation formulas).
 
@@ -111,6 +123,13 @@ function sanitizeCustomShapes(raw:any[]):{shapes:any[],count:number}{
   const sx=num(sh.sx,.05,8),sy=num(sh.sy,.05,8),sz=num(sh.sz,.05,8);
   if(sx)o.sx=sx;if(sy)o.sy=sy;if(sz)o.sz=sz;
   if(sh.openEnded)o.openEnded=true;
+  if(["x","y","z"].includes(String(sh.axis||"").toLowerCase()))o.axis=String(sh.axis).toLowerCase();
+  if(["front","side","top"].includes(String(sh.open||"").toLowerCase()))o.open=String(sh.open).toLowerCase();
+  if(sh.teeth!=null)o.teeth=Math.round(n(sh.teeth,6,28,12));
+  if(sh.turns!=null)o.turns=Math.round(n(sh.turns,2,14,5));
+  if(sh.blades!=null)o.blades=Math.round(n(sh.blades,2,6,3));
+  if(sh.spokes!=null)o.spokes=Math.round(n(sh.spokes,3,10,5));
+  if(sh.arcStart!=null)o.arcStart=n(sh.arcStart,0,6.29,0);
   if(sh.bevel===false)o.bevel=false;
   if(sh.mirrorX)o.mirrorX=true;
   if(sh.mirrorZ)o.mirrorZ=true;
@@ -128,7 +147,7 @@ function sanitizeCustomShapes(raw:any[]):{shapes:any[],count:number}{
   }
   if(sh.partKey&&sh.partLabel){
    o.partKey=String(sh.partKey).toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,24);
-   o.partLabel=fixScript(String(sh.partLabel).replace(/[<>]/g,"")).slice(0,36);
+   o.partLabel=fixScript(String(sh.partLabel).replace(/[<>]/g,"")).slice(0,28);
   }
   out.push(o);
   count+=(o.radialN||o.repeatN||1)*(o.mirrorX?2:1)*(o.mirrorZ?2:1);
@@ -145,7 +164,7 @@ function sanitize(d:any,q=""){
   if(shapes.length<4&&count<4)return null;
   const labels:Record<string,string>={};
   for(const l of (Array.isArray(d.labels)?d.labels:[])){
-   const k=String(l?.key||"").toLowerCase().trim();const t=fixScript(String(l?.text||"").replace(/[<>]/g,"").trim()).slice(0,40);
+   const k=String(l?.key||"").toLowerCase().trim();const t=fixScript(String(l?.text||"").replace(/[<>]/g,"").trim()).slice(0,28);
    if(k&&t)labels[k]=t;
   }
   for(const sh of shapes){if(sh.partKey&&sh.partLabel&&!labels[sh.partKey])labels[sh.partKey]=sh.partLabel}
@@ -175,7 +194,7 @@ export async function POST(req:NextRequest){const t0=Date.now();
   const key=decodeGeminiSecret()||process.env.GEMINI_API_KEY;if(!key)return NextResponse.json({error:"Server AI key is not configured."},{status:500});
   const rule=ruleScene(q,tp,profile?.language);
   if(rule)return NextResponse.json({use3d:true,spec:fixScriptJson(rule,profile?.language),source:"rules",ms:Date.now()-t0},{headers:{"cache-control":"no-store"}});
-  const ck=ckey("s3v8",profile?.language,profile?.grade,q,tp!==q?tp:"");const hit=cget(ck);if(hit)return NextResponse.json({...hit,cache:"server",ms:Date.now()-t0},{headers:{"cache-control":"no-store"}});
+  const ck=ckey("s3v9",profile?.language,profile?.grade,q,tp!==q?tp:"");const hit=cget(ck);if(hit)return NextResponse.json({...hit,cache:"server",ms:Date.now()-t0},{headers:{"cache-control":"no-store"}});
   const ai=new GoogleGenAI({apiKey:key});const contents=[{role:"user",parts:[{text:prompt(profile,q,tp,String(teacher||""))}]}];
   let out:any=null,usage:any=null,used="",err:unknown;
   const deadline=t0+30000;

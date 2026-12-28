@@ -75,31 +75,31 @@ airplane:{file:"airplane",cam:[.72,.48,.82],title:{en:"Commercial Jet Airplane",
  P("wing",[.42,.42],"Aerofoil wings (lift)","पंख (लिफ्ट)","પાંખો (લિફ્ટ)","wing|lift|aileron|flap|पंख|પાંખ"),
  P("turbine",[.52,.28],"Turbofan jet engine","जेट टर्बाइन इंजन","જેટ એન્જિન","engine|turbine|thrust|jet|टर्बाइन|એન્જિન"),
  P("tail",[.12,.72],"Tail fin & stabilisers","पूंछ (स्टेबलाइज़र)","પૂંછડી (ફિન)","tail|rudder|elevator|stabiliser|पूंछ")]},
-rocket:{file:"rocket",cam:[.62,.38,.86],title:{en:"Space Rocket",hi:"अंतरिक्ष रॉकेट",gu:"અવકાશ રોકેટ"},parts:[
- P("nose",[.5,.88],"Payload fairing (nose cone)","पेलोड शंकु","પેલોડ કોન","nose|payload|satellite|fairing|पेलोड"),
- P("body",[.5,.52],"Fuel & oxidiser tanks","ईंधन टैंक","બળતણ ટાંકી","fuel|oxidiser|tank|body|ईंधन|બળતણ"),
- P("nozzle",[.5,.12],"Rocket engine & nozzle","रॉकेट इंजन व नोजल","રોકેટ નોઝલ","nozzle|thrust|exhaust|fin|इंजन|નોઝલ")]},
+rocket:{file:"rocket",cam:[.55,.32,.90],fit:.95,title:{en:"Space Rocket",hi:"अंतरिक्ष रॉकेट",gu:"અવકાશ રોકેટ"},parts:[
+ P("nose",[.28,.55],"Payload fairing (nose cone)","पेलोड शंकु","પેલોડ કોન","nose|payload|satellite|fairing|पेलोड"),
+ P("body",[.52,.50],"Fuel & oxidiser tanks","ईंधन टैंक","બળતણ ટાંકી","fuel|oxidiser|tank|body|ईंधन|બળતણ"),
+ P("nozzle",[.72,.36],"Rocket engine & nozzle","रॉकेट इंजन व नोजल","રોકેટ નોઝલ","nozzle|thrust|exhaust|fin|इंजन|નોઝલ")]},
 tajmahal:{file:"tajmahal",cam:[.68,.38,.85],title:{en:"Taj Mahal Architecture",hi:"ताजमहल की वास्तुकला",gu:"તાજમહેલનું સ્થાપત્ય"},parts:[
  P("dome",[.5,.78],"Central onion dome & finial","मुख्य गुंबद","મુખ્ય ગુંબજ","dome|finial|marble|गुंबद|ગુંબજ"),
  P("iwan",[.5,.46],"Grand pishtaq (central arch)","मुख्य मेहराब","મુખ્ય કમાન","arch|iwan|pishtaq|entrance|मेहराब|કમાન"),
  P("minaret",[.16,.62],"Four corner minarets","चार मीनारें","ચાર મિનારા","minaret|tower|मीनार|મિનારા")]},
-indiagate:{file:"indiagate",cam:[.65,.32,.88],title:{en:"India Gate",hi:"इंडिया गेट",gu:"ઇન્ડિયા ગેટ"},parts:[
+indiagate:{file:"indiagate",cam:[.58,.30,.88],fit:.40,title:{en:"India Gate",hi:"इंडिया गेट",gu:"ઇન્ડિયા ગેટ"},parts:[
  P("arch",[.5,.45],"Triumphal sandstone arch","मुख्य मेहराब","મુખ્ય કમાન","arch|sandstone|gate|मेहराब|કમાન"),
- P("cornice",[.5,.85],"Inscribed dome & cornice","शिखर और छतरी","શિખર","dome|cornice|inscription|नाम")]},
+ P("cornice",[.5,.62],"Inscribed dome & cornice","शिखर और छतरी","શિખર","dome|cornice|inscription|नाम")]},
 eiffel:{file:"eiffel",cam:[.62,.35,.88],title:{en:"Eiffel Tower",hi:"एफिल टॉवर",gu:"એફિલ ટાવર"},parts:[
  P("base",[.5,.2],"Four arched iron legs","चार लोहे के आधार स्तंभ","ચાર લોખંડના પાયા","base|arch|pillars|iron"),
  P("deck",[.5,.55],"Observation decks","अवलोकन डेक","ઓબ્ઝર્વેશન ડેક","deck|level|platform"),
  P("spire",[.5,.92],"Lattice spire & antenna","शीर्ष और एंटीना","શિખર અને એન્ટેના","spire|antenna|top")]},
-bridge:{file:"bridge",cam:[.72,.35,.82],title:{en:"Suspension Bridge",hi:"झूला पुल (सस्पेंशन ब्रिज)",gu:"સસ્પેન્શન બ્રિજ (પુલ)"},parts:[
- P("towers",[.34,.74],"Steel pylons (towers)","मुख्य स्तंभ (टॉवर)","મુખ્ય ટાવર","tower|pylon|pillar|स्तंभ|ટાવર"),
- P("cables",[.5,.58],"Main suspension cables","मुख्य केबल","મુખ્ય કેબલ","cable|wire|tension|केबल|કેબલ"),
- P("deck",[.5,.32],"Roadway deck & suspenders","सड़क डेक","રોડવે ડેક","deck|road|span|सड़क|રોડ")]},
+bridge:{file:"bridge",cam:[.72,.32,.80],fit:.46,title:{en:"Suspension Bridge",hi:"झूला पुल (सस्पेंशन ब्रिज)",gu:"સસ્પેન્શન બ્રિજ (પુલ)"},parts:[
+ P("towers",[.34,.66],"Steel pylons (towers)","मुख्य स्तंभ (टॉवर)","મુખ્ય ટાવર","tower|pylon|pillar|स्तंभ|ટાવર"),
+ P("cables",[.52,.52],"Main suspension cables","मुख्य केबल","મુખ્ય કેબલ","cable|wire|tension|केबल|કેબલ"),
+ P("deck",[.65,.34],"Roadway deck & suspenders","सड़क डेक","રોડવે ડેક","deck|road|span|सड़क|રોડ")]},
 colosseum:{file:"colosseum",cam:[.68,.48,.82],title:{en:"Roman Colosseum",hi:"रोमन कोलोसियम",gu:"રોમન કોલોસિયમ"},parts:[
  P("facade",[.78,.58],"Tiered arched facade","मेहराबदार बाहरी दीवार","કમાનવાળી દીવાલ","arch|facade|columns|tier"),
  P("arena",[.5,.32],"Central arena & seating","अखाड़ा और दर्शक दीर्घा","અખાડો અને બેઠક","arena|seating|ellipse")]},
 liberty:{file:"liberty",cam:[.45,.28,.92],title:{en:"Statue of Liberty",hi:"स्टैच्यू ऑफ लिबर्टी",gu:"સ્ટેચ્યુ ઓફ લિબર્ટી"},parts:[
- P("torch",[.62,.9],"Torch & raised arm","मशाल","મશાલ","torch|flame|freedom"),
- P("crown",[.5,.76],"Seven-ray crown","मुकुट","મુગટ","crown|rays|head"),
+ P("torch",[.45,.89],"Torch & raised arm","मशाल","મશાલ","torch|flame|freedom"),
+ P("crown",[.52,.78],"Seven-ray crown","मुकुट","મુગટ","crown|rays|head"),
  P("pedestal",[.5,.22],"Granite pedestal","आधार स्तंभ","આધાર સ્તંભ","pedestal|base|tablet")]},
 train:{file:"train",cam:[.75,.42,.82],title:{en:"Railway Locomotive",hi:"रेल इंजन (ट्रेन)",gu:"રેલવે ટ્રેન"},parts:[
  P("loco",[.72,.5],"Locomotive & boiler","रेल इंजन","એન્જિન","engine|locomotive|boiler|smoke"),
@@ -119,13 +119,13 @@ drone:{file:"drone",cam:[.68,.46,.82],title:{en:"Quadcopter Drone",hi:"क्व
 guitar:{file:"guitar",fit:1.3,cam:[.48,.24,.94],title:{en:"Acoustic / Electric Guitar",hi:"गिटार (संगीत वाद्ययंत्र)",gu:"ગિટાર (સંગીત સાધન)"},parts:[
  P("body",[.5,.34],"Resonant body & bridge","गिटार बॉडी और ब्रिज","મુખ્ય બોડી અને બ્રિજ","body|resonance|vibration|sound|bridge|pickup"),
  P("neck",[.5,.78],"Fretboard, neck & strings","फ़्रेटबोर्ड और तार","ફ્રેટબોર્ડ અને તાર","neck|fret|string|chord|vibration|tuning")]},
-horse:{file:"horse",cam:[.68,.28,.85],title:{en:"Equus (Horse Anatomy)",hi:"घोड़ा (शारीरिक संरचना)",gu:"ઘોડો (પ્રાણી રચના)"},parts:[
+horse:{file:"horse",fit:.62,cam:[.68,.26,.84],title:{en:"Equus (Horse Anatomy)",hi:"घोड़ा (शारीरिक संरचना)",gu:"ઘોડો (પ્રાણી રચના)"},parts:[
  P("head",[.78,.72],"Head, sensory organs & mane","सिर और गर्दन","માથું અને ગરદન","head|neck|mane|skull"),
  P("limbs",[.45,.28],"Hooves & muscular limbs","पैर और खुर","પગ અને સ્નાયુ","leg|limb|hoof|muscle|run")]},
 truck:{file:"truck",cam:[.72,.38,.82],title:{en:"Heavy Utility Truck",hi:"ट्रक (भारी वाहन)",gu:"ટ્રક (ભારે વાહન)"},parts:[
- P("cab",[.80,.55],"Driver cabin & windshield","ड्राइवर केबिन","ડ્રાઇવર કેબિન","cab|cabin|steering|headlight"),
- P("cargo",[.35,.65],"Cargo body & chassis","कार्गो बॉडी","કાર્ગો બોડી","cargo|axle|wheel|suspension")]},
-burj:{file:"burj",fit:1.25,cam:[.55,.28,.90],title:{en:"Burj Khalifa Skyscraper",hi:"बुर्ज खलीफा",gu:"બુર્જ ખલીફા"},parts:[
+ P("cab",[.28,.48],"Driver cabin & windshield","ड्राइवर केबिन","ડ્રાઇવર કેબિન","cab|cabin|steering|headlight"),
+ P("cargo",[.68,.60],"Cargo body & chassis","कार्गो बॉडी","કાર્ગો બોડી","cargo|axle|wheel|suspension")]},
+burj:{file:"burj",fit:.92,cam:[.55,.28,.90],title:{en:"Burj Khalifa Skyscraper",hi:"बुर्ज खलीफा",gu:"બુર્જ ખલીફા"},parts:[
  P("tiers",[.5,.42],"Y-shaped structural tiers","वाई-आकार संरचना","વાય-આકાર માળખું","tier|wind|concrete|core"),
  P("spire",[.5,.92],"Telescopic steel spire","स्टील शिखर","સ્ટીલ શિખર","spire|height|top|antenna")]},
 parthenon:{file:"parthenon",cam:[.68,.38,.84],title:{en:"The Parthenon (Classical Temple)",hi:"पार्थेनन (प्राचीन वास्तुकला)",gu:"પાર્થેનોન સ્થાપત્ય"},parts:[
@@ -148,14 +148,14 @@ export const TOPIC_RX=[
  ["kidney",/kidney|excret|nephron|મૂત્રપિંડ|ઉત્સર્જન|वृक्क|गुर्द|उत्सर्जन/i],["digestive",/digest|intestin|પાચન|आंत|पाचन/i],["stomach",/stomach|gastric|જઠર|आमाशय/i],
  ["skeleton",/skeleton|skeletal|bones?\b|કંકાલ|હાડક|कंकाल|हड्डी/i],["neuron",/neuron|nerve cell|nervous|ચેતાકોષ|ચેતાતંત્ર|तंत्रिका/i],["blood",/blood cell|\brbc|\bwbc|platelet|રક્તકણ|रक्त कोशिका/i],
  ["virus",/\bvirus\w*|corona|વાઇરસ|विषाणु|वायरस/i],["plantcell",/plant cell|વનસ્પતિ કોષ|पादप कोशिका/i],["dna",/\bdna\b|double helix|\bgenes?\b|\bgenetics?\b|ડીએનએ|डीएनए|જનીન|जीन/i],
- ["cell",/\bcells?\b|કોષ|कोशिका/i],["generator",/generator|dynamo|electromagnetic induction|જનરેટર|जनित्र|जनरेटर/i],["motor",/motor|મોટર|मोटर/i],
+ ["cell",/\bcells?\b|કોષ|कोशिका/i],["generator",/generator|dynamo|electromagnetic induction|જનરેટર|जनित्र|जनरेटर/i],["motor",/\bmotor\b(?! (neuron|nerve|skill|vehicle|car|cycle|bike))|electric motor|dc motor|વિદ્યુત મોટર|મોટર(?!\s*કાર)|विद्युत मोटर|मोटर(?!\s*कार)/i],
  ["magnet",/magnet|ચુંબક|चुंबक/i],["battery",/battery|electric cell|\bcells? and|બેટરી|बैटरी|विद्युत सेल/i],["pulley",/pulley|ગરગડી|घिरनी|घिरनी/i],["lever",/lever|fulcrum|see-?saw|ઉચ્ચાલન|उत्तोलक/i],
  ["solar",/solar system|planets?\b|સૂર્યમંડળ|ગ્રહો|सौर मंडल|सौरमंडल|ग्रह/i],["earth",/earth|globe|rotation|revolution|day and night|seasons|પૃથ્વી|ઋતુ|पृथ्वी|ऋतु/i],
  ["atom",/\batoms?\b|electron|proton|પરમાણુ|परमाणु/i],["plant",/photosynth|\bplants?\b|\bflower|\bleaf|leaves|પ્રકાશસંશ્લેષણ|છોડ|પાંદડ|ફૂલ|प्रकाश संश्लेषण|पौध|पत्ती|फूल/i],
  ["microscope",/microscope|સૂક્ષ્મદર્શક|माइक्रोस्कोप|सूक्ष्मदर्शी/i],["telescope",/telescope|દૂરબીન|दूरबीन/i],["volcano",/volcan|જ્વાળામુખી|ज्वालामुखी/i],
  ["windturbine",/wind (turbine|mill|energy)|windmill|પવનચક્કી|पवन चक्की/i],["solarpanel",/solar (panel|cell|energy)|સૌર|सौर (ऊर्जा|पैनल)/i],
  ["engine",/car engine|internal combustion|\bpiston\b|cylinder engine|\bengines?\b|એન્જિન|પિસ્ટન|इंजन|पिस्टन/i],
- ["car",/\bcars?\b|automobile|vehicle|sedan|sports car|કાર|મોટરકાર|વાહન|कार|वाहन/i],
+ ["car",/\bcars?\b|automobile|vehicle|sedan|sports car|jeep|suv|hatchback|કાર|મોટર ?કાર|ગાડી|વાહન|कार|गाड़ी|वाहन/i],
  ["airplane",/airplane|aeroplane|aircraft|jet engine|boeing|\bflight\b|વિમાન|પ્લેન|विमान|हवाई जहाज/i],
  ["rocket",/rocket|spacecraft|launch vehicle|pslv|gslv|રોકેટ|અવકાશયાન|रॉकेट|अंतरिक्ष यान/i],
  ["tajmahal",/taj\s*mahal|તાજ\s*મહેલ|તાજમહેલ|ताज\s*महल|ताजमहल/i],

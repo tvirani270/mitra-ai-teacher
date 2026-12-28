@@ -9,10 +9,16 @@ import { checkVisual } from "../lib/visualcheck";
 // 1. Topic matching (including solar cell vs animal cell fix)
 assert.equal(matchTopic("How does the human heart work?"), "heart");
 assert.equal(matchTopic("How does a solar cell work?"), "solarpanel");
-assert.equal(matchTopic("What is an electric cell?"), "battery"); // 3D battery cell instead of 2D diagram
+assert.equal(matchTopic("What is an electric cell?"), null);
+assert.equal(ruleScene("What is an electric cell?", "", "English")?.preset, "battery");
+assert.equal(matchTopic("Explain parts of a plant"), null);
+assert.equal(ruleScene("Explain parts of a plant", "", "English")?.preset, "plant");
+assert.equal(ruleScene("Explain a first class lever", "", "English")?.preset, "lever");
 assert.equal(matchTopic("Explain animal cell structure"), "cell");
 assert.equal(matchTopic("What is cellular respiration?"), null); // not lungs
 assert.equal(matchTopic("Explain how a car works"), "car");
+assert.equal(matchTopic("Explain how a motor car works"), "car");
+assert.equal(matchTopic("How does a motorcycle work?"), null);
 assert.equal(matchTopic("How does a car engine work?"), "engine");
 assert.equal(matchTopic("How does an airplane fly?"), "airplane");
 assert.equal(matchTopic("Taj Mahal architecture"), "tajmahal");
@@ -53,7 +59,8 @@ assert.equal(ruleScene("Explain photosynthesis", "", "English")?.preset, "photos
 assert.equal(ruleScene("Explain light refraction through a glass prism", "", "English")?.preset, "optics");
 assert.equal(matchTopic("How does a laptop computer work?"), "laptop");
 assert.equal(matchTopic("How does a guitar produce sound?"), "guitar");
-assert.equal(matchTopic("Explain parts of a pulley"), "pulley");
+assert.equal(matchTopic("Explain parts of a pulley"), null);
+assert.equal(ruleScene("Explain parts of a pulley", "", "English")?.preset, "pulley");
 assert.equal(matchTopic("Horseshoe magnet field"), "magnet");
 assert.equal(ruleScene("Horseshoe magnet field", "", "English"), null);
 
