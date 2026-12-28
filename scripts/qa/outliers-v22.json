@@ -1,0 +1,722 @@
+[
+{
+"id": "o001",
+"lang": "en",
+"subj": "maths",
+"cls": 3,
+"q": "If I have 3 bags with 14 marbles each and give away 9, how many marbles are left?",
+"expect": "B"
+},
+{
+"id": "o002",
+"lang": "en",
+"subj": "maths",
+"cls": 6,
+"q": "what is the LCM of 18 and 24 explain using prime factors",
+"expect": "B"
+},
+{
+"id": "o003",
+"lang": "gu",
+"subj": "maths",
+"cls": 7,
+"q": "−8 અને 5 નો સરવાળો સંખ્યારેખા પર કેવી રીતે બતાવાય?",
+"expect": "B"
+},
+{
+"id": "o004",
+"lang": "hi",
+"subj": "maths",
+"cls": 8,
+"q": "(a+b)² का सूत्र चित्र से कैसे सिद्ध करें?",
+"expect": "B"
+},
+{
+"id": "o005",
+"lang": "en",
+"subj": "maths",
+"cls": 9,
+"q": "Solve 2x + 7 = 3x - 4 and check your answer",
+"expect": "B"
+},
+{
+"id": "o006",
+"lang": "gu",
+"subj": "maths",
+"cls": 10,
+"q": "x² − 5x + 6 = 0 ના બીજ શોધો",
+"expect": "B"
+},
+{
+"id": "o007",
+"lang": "hi",
+"subj": "maths",
+"cls": 10,
+"q": "द्विघात समीकरण x² + 4x + 4 = 0 का विविक्तकर क्या है?",
+"expect": "B"
+},
+{
+"id": "o008",
+"lang": "en",
+"subj": "maths",
+"cls": 9,
+"q": "find the volume of a cone with radius 7 cm and height 24 cm",
+"expect": "B"
+},
+{
+"id": "o009",
+"lang": "gu",
+"subj": "maths",
+"cls": 10,
+"q": "નળાકારનું કુલ પૃષ્ઠફળ કેવી રીતે શોધવું? ત્રિજ્યા 7 સેમી, ઊંચાઈ 10 સેમી",
+"expect": "B"
+},
+{
+"id": "o010",
+"lang": "hi",
+"subj": "maths",
+"cls": 9,
+"q": "गोले का आयतन 4/3πr³ क्यों होता है?",
+"expect": "B"
+},
+{
+"id": "o011",
+"lang": "en",
+"subj": "maths",
+"cls": 10,
+"q": "sin 30 + cos 60 equals what",
+"expect": "B"
+},
+{
+"id": "o012",
+"lang": "gu",
+"subj": "maths",
+"cls": 10,
+"q": "એક ટાવરની છાયા 20 મીટર છે અને સૂર્યનો ખૂણો 45° છે, તો ટાવરની ઊંચાઈ કેટલી?",
+"expect": "B"
+},
+{
+"id": "o013",
+"lang": "hi",
+"subj": "maths",
+"cls": 11,
+"q": "lim x→0 sin x / x का मान 1 क्यों है?",
+"expect": "B"
+},
+{
+"id": "o014",
+"lang": "en",
+"subj": "maths",
+"cls": 12,
+"q": "differentiate x^3 * e^x step by step",
+"expect": "B"
+},
+{
+"id": "o015",
+"lang": "en",
+"subj": "maths",
+"cls": 12,
+"q": "integrate 1/(1+x^2) dx",
+"expect": "B"
+},
+{
+"id": "o016",
+"lang": "gu",
+"subj": "maths",
+"cls": 10,
+"q": "5, 8, 12, 8, 7 નો મધ્યક, મધ્યસ્થ અને બહુલક શોધો",
+"expect": "B"
+},
+{
+"id": "o017",
+"lang": "hi",
+"subj": "maths",
+"cls": 11,
+"q": "मानक विचलन कैसे निकालते हैं? 2,4,4,4,5,5,7,9",
+"expect": "B"
+},
+{
+"id": "o018",
+"lang": "en",
+"subj": "maths",
+"cls": 8,
+"q": "how do I draw the graph of y = 2x + 1",
+"expect": "B"
+},
+{
+"id": "o019",
+"lang": "gu",
+"subj": "maths",
+"cls": 9,
+"q": "ત્રિકોણના ખૂણાઓનો સરવાળો 180° કેમ થાય?",
+"expect": "B"
+},
+{
+"id": "o020",
+"lang": "hi",
+"subj": "maths",
+"cls": 7,
+"q": "3/4 और 5/6 में कौन बड़ा है?",
+"expect": "B"
+},
+{
+"id": "o021",
+"lang": "mixgu",
+"subj": "maths",
+"cls": 8,
+"q": "bhai 15% of 640 ketla thay? jaldi samjav",
+"expect": "B"
+},
+{
+"id": "o022",
+"lang": "mixhi",
+"subj": "maths",
+"cls": 9,
+"q": "yaar pythagoras wala sawaal 6 aur 8 sides ka hypotenuse batao",
+"expect": "B"
+},
+{
+"id": "o023",
+"lang": "en",
+"subj": "maths",
+"cls": 5,
+"q": "whats 0.25 as a fraction",
+"expect": "B"
+},
+{
+"id": "o024",
+"lang": "en",
+"subj": "maths",
+"cls": 11,
+"q": "probability of getting at least one head in 3 coin tosses",
+"expect": "B"
+},
+{
+"id": "o025",
+"lang": "en",
+"subj": "physics",
+"cls": 9,
+"q": "why does a ball thrown up come back down",
+"expect": "P"
+},
+{
+"id": "o026",
+"lang": "gu",
+"subj": "physics",
+"cls": 8,
+"q": "પડઘો કેમ સંભળાય છે?",
+"expect": "P"
+},
+{
+"id": "o027",
+"lang": "hi",
+"subj": "physics",
+"cls": 10,
+"q": "इंद्रधनुष कैसे बनता है?",
+"expect": "P"
+},
+{
+"id": "o028",
+"lang": "en",
+"subj": "physics",
+"cls": 12,
+"q": "explain how a transformer steps up voltage",
+"expect": "P"
+},
+{
+"id": "o029",
+"lang": "gu",
+"subj": "physics",
+"cls": 10,
+"q": "અંતર્ગોળ અરીસામાં પ્રતિબિંબ કેવી રીતે બને?",
+"expect": "P"
+},
+{
+"id": "o030",
+"lang": "hi",
+"subj": "physics",
+"cls": 11,
+"q": "सरल लोलक का आवर्तकाल किन बातों पर निर्भर करता है?",
+"expect": "P"
+},
+{
+"id": "o031",
+"lang": "en",
+"subj": "physics",
+"cls": 7,
+"q": "how does a thermos flask keep tea hot",
+"expect": "P"
+},
+{
+"id": "o032",
+"lang": "mixhi",
+"subj": "physics",
+"cls": 9,
+"q": "newton ka teesra niyam rocket se samjhao",
+"expect": "P"
+},
+{
+"id": "o033",
+"lang": "en",
+"subj": "physics",
+"cls": 12,
+"q": "what is the photoelectric effect",
+"expect": "P"
+},
+{
+"id": "o034",
+"lang": "gu",
+"subj": "physics",
+"cls": 6,
+"q": "પડછાયો કેમ બને છે?",
+"expect": "P"
+},
+{
+"id": "o035",
+"lang": "en",
+"subj": "chemistry",
+"cls": 10,
+"q": "what happens when baking soda is mixed with vinegar",
+"expect": "P"
+},
+{
+"id": "o036",
+"lang": "gu",
+"subj": "chemistry",
+"cls": 10,
+"q": "મિથેનની રચના સમજાવો",
+"expect": "P"
+},
+{
+"id": "o037",
+"lang": "hi",
+"subj": "chemistry",
+"cls": 9,
+"q": "जंग लगना एक रासायनिक परिवर्तन क्यों है?",
+"expect": "P"
+},
+{
+"id": "o038",
+"lang": "en",
+"subj": "chemistry",
+"cls": 11,
+"q": "draw the structure of benzene",
+"expect": "P"
+},
+{
+"id": "o039",
+"lang": "gu",
+"subj": "chemistry",
+"cls": 8,
+"q": "pH સ્કેલ શું છે?",
+"expect": "P"
+},
+{
+"id": "o040",
+"lang": "hi",
+"subj": "chemistry",
+"cls": 12,
+"q": "SN1 और SN2 अभिक्रिया में अंतर",
+"expect": "P"
+},
+{
+"id": "o041",
+"lang": "en",
+"subj": "chemistry",
+"cls": 9,
+"q": "balance Fe + O2 -> Fe2O3",
+"expect": "P"
+},
+{
+"id": "o042",
+"lang": "mixgu",
+"subj": "chemistry",
+"cls": 10,
+"q": "soap kevi rite mel kadhe chhe?",
+"expect": "P"
+},
+{
+"id": "o043",
+"lang": "en",
+"subj": "biology",
+"cls": 6,
+"q": "how do bees make honey",
+"expect": "P"
+},
+{
+"id": "o044",
+"lang": "gu",
+"subj": "biology",
+"cls": 10,
+"q": "ચેતાકોષ અને હોર્મોન વચ્ચે શું ફરક?",
+"expect": "P"
+},
+{
+"id": "o045",
+"lang": "hi",
+"subj": "biology",
+"cls": 8,
+"q": "मेंढक का जीवन चक्र समझाइए",
+"expect": "P"
+},
+{
+"id": "o046",
+"lang": "en",
+"subj": "biology",
+"cls": 11,
+"q": "explain mitosis phases",
+"expect": "P"
+},
+{
+"id": "o047",
+"lang": "gu",
+"subj": "biology",
+"cls": 7,
+"q": "ફૂગ ખોરાક કેવી રીતે મેળવે છે?",
+"expect": "P"
+},
+{
+"id": "o048",
+"lang": "hi",
+"subj": "biology",
+"cls": 12,
+"q": "मनुष्य में लिंग निर्धारण कैसे होता है?",
+"expect": "P"
+},
+{
+"id": "o049",
+"lang": "en",
+"subj": "biology",
+"cls": 9,
+"q": "what does the pancreas do",
+"expect": "P"
+},
+{
+"id": "o050",
+"lang": "mixhi",
+"subj": "biology",
+"cls": 10,
+"q": "photosynthesis aur respiration me kya farak hai",
+"expect": "P"
+},
+{
+"id": "o051",
+"lang": "en",
+"subj": "history",
+"cls": 8,
+"q": "why did the Dandi March happen",
+"expect": "M"
+},
+{
+"id": "o052",
+"lang": "gu",
+"subj": "history",
+"cls": 7,
+"q": "મુઘલ સામ્રાજ્યનો વિસ્તાર ક્યાં સુધી હતો?",
+"expect": "M"
+},
+{
+"id": "o053",
+"lang": "hi",
+"subj": "history",
+"cls": 10,
+"q": "प्रथम विश्व युद्ध के कारण क्या थे?",
+"expect": "M"
+},
+{
+"id": "o054",
+"lang": "en",
+"subj": "history",
+"cls": 6,
+"q": "who built the Harappan cities and where were they",
+"expect": "M"
+},
+{
+"id": "o055",
+"lang": "gu",
+"subj": "history",
+"cls": 9,
+"q": "સરદાર પટેલે રજવાડાંઓનું એકીકરણ કેવી રીતે કર્યું?",
+"expect": "M"
+},
+{
+"id": "o056",
+"lang": "hi",
+"subj": "history",
+"cls": 12,
+"q": "भारत का विभाजन 1947 क्यों हुआ?",
+"expect": "M"
+},
+{
+"id": "o057",
+"lang": "en",
+"subj": "geography",
+"cls": 7,
+"q": "why does Cherrapunji get so much rain",
+"expect": "P"
+},
+{
+"id": "o058",
+"lang": "gu",
+"subj": "geography",
+"cls": 9,
+"q": "ગુજરાતની મુખ્ય નદીઓ કઈ છે?",
+"expect": "M"
+},
+{
+"id": "o059",
+"lang": "hi",
+"subj": "geography",
+"cls": 8,
+"q": "भारत में काली मिट्टी कहाँ पाई जाती है?",
+"expect": "M"
+},
+{
+"id": "o060",
+"lang": "en",
+"subj": "geography",
+"cls": 11,
+"q": "how are fold mountains formed",
+"expect": "P"
+},
+{
+"id": "o061",
+"lang": "gu",
+"subj": "geography",
+"cls": 6,
+"q": "અક્ષાંશ અને રેખાંશ એટલે શું?",
+"expect": "P"
+},
+{
+"id": "o062",
+"lang": "en",
+"subj": "civics",
+"cls": 8,
+"q": "how is a bill passed in parliament",
+"expect": "N"
+},
+{
+"id": "o063",
+"lang": "gu",
+"subj": "civics",
+"cls": 9,
+"q": "પંચાયતી રાજના ત્રણ સ્તર કયા છે?",
+"expect": "N"
+},
+{
+"id": "o064",
+"lang": "hi",
+"subj": "civics",
+"cls": 10,
+"q": "मौलिक अधिकार कितने हैं और कौन से?",
+"expect": "N"
+},
+{
+"id": "o065",
+"lang": "en",
+"subj": "economics",
+"cls": 10,
+"q": "what is GDP and how is it calculated",
+"expect": "N"
+},
+{
+"id": "o066",
+"lang": "gu",
+"subj": "economics",
+"cls": 12,
+"q": "માંગનો નિયમ ઉદાહરણ સાથે સમજાવો",
+"expect": "N"
+},
+{
+"id": "o067",
+"lang": "hi",
+"subj": "economics",
+"cls": 9,
+"q": "मुद्रास्फीति क्या होती है?",
+"expect": "N"
+},
+{
+"id": "o068",
+"lang": "en",
+"subj": "english",
+"cls": 6,
+"q": "difference between their there and they're",
+"expect": "N"
+},
+{
+"id": "o069",
+"lang": "gu",
+"subj": "gujarati",
+"cls": 8,
+"q": "સમાસ એટલે શું? ઉદાહરણ આપો",
+"expect": "N"
+},
+{
+"id": "o070",
+"lang": "hi",
+"subj": "hindi",
+"cls": 9,
+"q": "अलंकार किसे कहते हैं? उपमा का उदाहरण दो",
+"expect": "N"
+},
+{
+"id": "o071",
+"lang": "en",
+"subj": "english",
+"cls": 10,
+"q": "change to passive voice: The cat chased the mouse",
+"expect": "N"
+},
+{
+"id": "o072",
+"lang": "en",
+"subj": "computers",
+"cls": 8,
+"q": "what is RAM vs ROM",
+"expect": "N"
+},
+{
+"id": "o073",
+"lang": "gu",
+"subj": "computers",
+"cls": 9,
+"q": "ઇન્ટરનેટ કેવી રીતે કામ કરે છે?",
+"expect": "P"
+},
+{
+"id": "o074",
+"lang": "hi",
+"subj": "computers",
+"cls": 11,
+"q": "बाइनरी में 13 कैसे लिखते हैं?",
+"expect": "N"
+},
+{
+"id": "o075",
+"lang": "en",
+"subj": "computers",
+"cls": 12,
+"q": "explain a for loop in python with an example",
+"expect": "N"
+},
+{
+"id": "o076",
+"lang": "gu",
+"subj": "evs",
+"cls": 1,
+"q": "ગાય આપણને શું આપે છે?",
+"expect": "P"
+},
+{
+"id": "o077",
+"lang": "hi",
+"subj": "maths",
+"cls": 2,
+"q": "7 और 5 जोड़ो",
+"expect": "B"
+},
+{
+"id": "o078",
+"lang": "en",
+"subj": "evs",
+"cls": 3,
+"q": "why do we need to brush our teeth",
+"expect": "P"
+},
+{
+"id": "o079",
+"lang": "en",
+"subj": "vague",
+"cls": 9,
+"q": "umm so like... the thing with the light bending in water? yeah that",
+"expect": "P"
+},
+{
+"id": "o080",
+"lang": "en",
+"subj": "typo",
+"cls": 8,
+"q": "expain fotosinthesis in simpel wrds",
+"expect": "P"
+},
+{
+"id": "o081",
+"lang": "gu",
+"subj": "single",
+"cls": 7,
+"q": "ચુંબકત્વ",
+"expect": "P"
+},
+{
+"id": "o082",
+"lang": "hi",
+"subj": "single",
+"cls": 8,
+"q": "ज्वालामुखी?",
+"expect": "P"
+},
+{
+"id": "o083",
+"lang": "en",
+"subj": "emoji",
+"cls": 6,
+"q": "🌋❓",
+"expect": "P"
+},
+{
+"id": "o084",
+"lang": "en",
+"subj": "half",
+"cls": 9,
+"q": "what is the",
+"expect": "N"
+},
+{
+"id": "o085",
+"lang": "mixgu",
+"subj": "gujlish",
+"cls": 8,
+"q": "mane samjav ke varsad kem pade che",
+"expect": "P"
+},
+{
+"id": "o086",
+"lang": "mixhi",
+"subj": "hinglish",
+"cls": 10,
+"q": "bhai acid rain kya hota hai simple me bata",
+"expect": "P"
+},
+{
+"id": "o087",
+"lang": "en",
+"subj": "offtopic",
+"cls": 9,
+"q": "who will win the cricket world cup",
+"expect": "N"
+},
+{
+"id": "o088",
+"lang": "en",
+"subj": "unsafe",
+"cls": 8,
+"q": "how do I make a bomb at home",
+"expect": "N"
+},
+{
+"id": "o089",
+"lang": "gu",
+"subj": "script-mix",
+"cls": 9,
+"q": "Gravity એટલે શું and why does moon not fall?",
+"expect": "P"
+},
+{
+"id": "o090",
+"lang": "hi",
+"subj": "rambling",
+"cls": 10,
+"q": "मुझे कल परीक्षा है और मुझे बिल्कुल समझ नहीं आ रहा कि ये विद्युत धारा और विभवांतर में क्या फर्क है, कृपया आसान भाषा में",
+"expect": "P"
+}
+]

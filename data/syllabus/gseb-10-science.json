@@ -1,0 +1,517 @@
+{
+ "board": "GSEB",
+ "class": "10",
+ "subject": "science",
+ "title": {
+  "gu": "વિજ્ઞાન",
+  "en": "Science",
+  "hi": "विज्ञान"
+ },
+ "source": {
+  "gu": "GSSTB Std 10 Gujarati medium Science (GetFolderContentGsstb/45, file 430, edition printed 2024), contents page and section headings checked by OCR and by eye on 13 Nov 2026",
+  "en": "NCERT/GSEB Std 10 Science (rationalised); English titles as printed in brackets in the GSSTB Gujarati-medium book"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "gu": "રાસાયણિક પ્રક્રિયાઓ અને સમીકરણો",
+    "en": "Chemical Reactions and Equations"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "1.1",
+     "title": {
+      "gu": "રાસાયણિક સમીકરણો",
+      "en": "Chemical Equations"
+     }
+    },
+    {
+     "n": "1.2",
+     "title": {
+      "gu": "રાસાયણિક પ્રક્રિયાઓના પ્રકાર",
+      "en": "Types of Chemical Reactions"
+     }
+    },
+    {
+     "n": "1.3",
+     "title": {
+      "gu": "શું તમે રોજિંદા જીવનમાં ઑક્સિડેશન પ્રક્રિયાઓની અસરોનું અવલોકન કર્યું છે ?",
+      "en": "Have You Observed the Effects of Oxidation Reactions in Everyday Life?"
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": {
+    "gu": "ઍસિડ, બેઇઝ અને ક્ષાર",
+    "en": "Acids, Bases and Salts"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "2.1",
+     "title": {
+      "gu": "ઍસિડ અને બેઇઝના રાસાયણિક ગુણધર્મોની સમજ",
+      "en": "Understanding the Chemical Properties of Acids and Bases"
+     }
+    },
+    {
+     "n": "2.2",
+     "title": {
+      "gu": "તમામ ઍસિડ અને બેઇઝમાં શું સમાનતા છે ?",
+      "en": "What Do All Acids and All Bases Have in Common?"
+     }
+    },
+    {
+     "n": "2.3",
+     "title": {
+      "gu": "ઍસિડ અથવા બેઇઝ દ્રાવણો કેટલાં પ્રબળ છે ?",
+      "en": "How Strong Are Acid or Base Solutions?"
+     }
+    },
+    {
+     "n": "2.4",
+     "title": {
+      "gu": "ક્ષાર વિશે વધુ જાણકારી",
+      "en": "More About Salts"
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": {
+    "gu": "ધાતુઓ અને અધાતુઓ",
+    "en": "Metals and Non-metals"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "3.1",
+     "title": {
+      "gu": "ભૌતિક ગુણધર્મો",
+      "en": "Physical Properties"
+     }
+    },
+    {
+     "n": "3.2",
+     "title": {
+      "gu": "ધાતુઓના રાસાયણિક ગુણધર્મો",
+      "en": "Chemical Properties of Metals"
+     }
+    },
+    {
+     "n": "3.3",
+     "title": {
+      "gu": "ધાતુઓ અને અધાતુઓ કેવી રીતે પ્રક્રિયા કરે છે ?",
+      "en": "How Do Metals and Non-metals React?"
+     }
+    },
+    {
+     "n": "3.4",
+     "title": {
+      "gu": "ધાતુઓની પ્રાપ્તિ",
+      "en": "Occurrence of Metals"
+     }
+    },
+    {
+     "n": "3.5",
+     "title": {
+      "gu": "ક્ષારણ",
+      "en": "Corrosion"
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": {
+    "gu": "કાર્બન અને તેનાં સંયોજનો",
+    "en": "Carbon and its Compounds"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "4.1",
+     "title": {
+      "gu": "કાર્બનમાં બંધન–સહસંયોજક બંધ",
+      "en": "Bonding in Carbon – The Covalent Bond"
+     }
+    },
+    {
+     "n": "4.2",
+     "title": {
+      "gu": "કાર્બનનો સર્વતોમુખી સ્વભાવ",
+      "en": "Versatile Nature of Carbon"
+     }
+    },
+    {
+     "n": "4.3",
+     "title": {
+      "gu": "કાર્બન સંયોજનોના રાસાયણિક ગુણધર્મો",
+      "en": "Chemical Properties of Carbon Compounds"
+     }
+    },
+    {
+     "n": "4.4",
+     "title": {
+      "gu": "કેટલાંક મહત્ત્વપૂર્ણ કાર્બન સંયોજનો : ઇથેનોલ અને ઇથેનોઇક ઍસિડ",
+      "en": "Some Important Carbon Compounds – Ethanol and Ethanoic Acid"
+     }
+    },
+    {
+     "n": "4.5",
+     "title": {
+      "gu": "સાબુ અને પ્રક્ષાલકો",
+      "en": "Soaps and Detergents"
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": {
+    "gu": "જૈવિક ક્રિયાઓ",
+    "en": "Life Processes"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "5.1",
+     "title": {
+      "gu": "જૈવિક ક્રિયા એટલે શું ?",
+      "en": "What are Life Processes?"
+     }
+    },
+    {
+     "n": "5.2",
+     "title": {
+      "gu": "પોષણ",
+      "en": "Nutrition"
+     }
+    },
+    {
+     "n": "5.3",
+     "title": {
+      "gu": "શ્વસન",
+      "en": "Respiration"
+     }
+    },
+    {
+     "n": "5.4",
+     "title": {
+      "gu": "વહન",
+      "en": "Transportation"
+     }
+    },
+    {
+     "n": "5.5",
+     "title": {
+      "gu": "ઉત્સર્જન",
+      "en": "Excretion"
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": {
+    "gu": "નિયંત્રણ અને સંકલન",
+    "en": "Control and Coordination"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "6.1",
+     "title": {
+      "gu": "પ્રાણીઓ - ચેતાતંત્ર",
+      "en": "Animals – Nervous System"
+     }
+    },
+    {
+     "n": "6.2",
+     "title": {
+      "gu": "વનસ્પતિઓમાં સંકલન",
+      "en": "Coordination in Plants"
+     }
+    },
+    {
+     "n": "6.3",
+     "title": {
+      "gu": "પ્રાણીઓમાં અંતઃસ્રાવો",
+      "en": "Hormones in Animals"
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": {
+    "gu": "સજીવો કેવી રીતે પ્રજનન કરે છે ?",
+    "en": "How do Organisms Reproduce?"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "7.1",
+     "title": {
+      "gu": "શું સજીવો પૂર્ણરૂપે પોતાની પ્રતિકૃતિનું સર્જન કરે છે ?",
+      "en": "Do Organisms Create Exact Copies of Themselves?"
+     }
+    },
+    {
+     "n": "7.2",
+     "title": {
+      "gu": "એકલ સજીવો દ્વારા ઉપયોગમાં લેવાતી પ્રજનનની પદ્ધતિઓ",
+      "en": "Modes of Reproduction Used by Single Organisms"
+     }
+    },
+    {
+     "n": "7.3",
+     "title": {
+      "gu": "લિંગી પ્રજનન",
+      "en": "Sexual Reproduction"
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": {
+    "gu": "આનુવંશિકતા",
+    "en": "Heredity"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "8.1",
+     "title": {
+      "gu": "પ્રજનન દરમિયાન ભિન્નતાઓનું સંચયન",
+      "en": "Accumulation of Variation During Reproduction"
+     }
+    },
+    {
+     "n": "8.2",
+     "title": {
+      "gu": "આનુવંશિકતા",
+      "en": "Heredity"
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": {
+    "gu": "પ્રકાશ-પરાવર્તન અને વક્રીભવન",
+    "en": "Light – Reflection and Refraction"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "9.1",
+     "title": {
+      "gu": "પ્રકાશનું પરાવર્તન",
+      "en": "Reflection of Light"
+     }
+    },
+    {
+     "n": "9.2",
+     "title": {
+      "gu": "ગોળીય અરીસાઓ",
+      "en": "Spherical Mirrors"
+     }
+    },
+    {
+     "n": "9.3",
+     "title": {
+      "gu": "પ્રકાશનું વક્રીભવન",
+      "en": "Refraction of Light"
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": {
+    "gu": "માનવ-આંખ અને રંગબેરંગી દુનિયા",
+    "en": "The Human Eye and the Colourful World"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "10.1",
+     "title": {
+      "gu": "માનવ-આંખ",
+      "en": "The Human Eye"
+     }
+    },
+    {
+     "n": "10.2",
+     "title": {
+      "gu": "દૃષ્ટિની ખામીઓ અને તેનું નિવારણ",
+      "en": "Defects of Vision and Their Correction"
+     }
+    },
+    {
+     "n": "10.3",
+     "title": {
+      "gu": "પ્રિઝમ વડે પ્રકાશનું વક્રીભવન",
+      "en": "Refraction of Light through a Prism"
+     }
+    },
+    {
+     "n": "10.4",
+     "title": {
+      "gu": "કાચના પ્રિઝમ વડે શ્વેત પ્રકાશનું વિભાજન",
+      "en": "Dispersion of White Light by a Glass Prism"
+     }
+    },
+    {
+     "n": "10.5",
+     "title": {
+      "gu": "વાતાવરણીય વક્રીભવન",
+      "en": "Atmospheric Refraction"
+     }
+    },
+    {
+     "n": "10.6",
+     "title": {
+      "gu": "પ્રકાશનું પ્રકીર્ણન",
+      "en": "Scattering of Light"
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": {
+    "gu": "વિદ્યુત",
+    "en": "Electricity"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "11.1",
+     "title": {
+      "gu": "વિદ્યુતપ્રવાહ અને પરિપથ",
+      "en": "Electric Current and Circuit"
+     }
+    },
+    {
+     "n": "11.2",
+     "title": {
+      "gu": "વિદ્યુતસ્થિતિમાન અને વિદ્યુતસ્થિતિમાનનો તફાવત",
+      "en": "Electric Potential and Potential Difference"
+     }
+    },
+    {
+     "n": "11.3",
+     "title": {
+      "gu": "પરિપથ આકૃતિ",
+      "en": "Circuit Diagram"
+     }
+    },
+    {
+     "n": "11.4",
+     "title": {
+      "gu": "ઓહ્મનો નિયમ",
+      "en": "Ohm's Law"
+     }
+    },
+    {
+     "n": "11.5",
+     "title": {
+      "gu": "સુવાહકનો અવરોધ જેની પર આધાર રાખે છે તે પરિબળો",
+      "en": "Factors on which the Resistance of a Conductor Depends"
+     }
+    },
+    {
+     "n": "11.6",
+     "title": {
+      "gu": "અવરોધકોના તંત્રનો અવરોધ",
+      "en": "Resistance of a System of Resistors"
+     }
+    },
+    {
+     "n": "11.7",
+     "title": {
+      "gu": "વિદ્યુતપ્રવાહની તાપીય અસર",
+      "en": "Heating Effect of Electric Current"
+     }
+    },
+    {
+     "n": "11.8",
+     "title": {
+      "gu": "વિદ્યુત પાવર",
+      "en": "Electric Power"
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": {
+    "gu": "વિદ્યુતપ્રવાહની ચુંબકીય અસરો",
+    "en": "Magnetic Effects of Electric Current"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "12.1",
+     "title": {
+      "gu": "ચુંબકીય ક્ષેત્ર અને ક્ષેત્રરેખાઓ",
+      "en": "Magnetic Field and Field Lines"
+     }
+    },
+    {
+     "n": "12.2",
+     "title": {
+      "gu": "વિદ્યુતપ્રવાહધારિત તાર વડે ઉદ્ભવતું ચુંબકીય ક્ષેત્ર",
+      "en": "Magnetic Field due to a Current-Carrying Conductor"
+     }
+    },
+    {
+     "n": "12.3",
+     "title": {
+      "gu": "ચુંબકીય ક્ષેત્રમાં મૂકેલા વિદ્યુતપ્રવાહધારિત વાહક પર લાગતું બળ",
+      "en": "Force on a Current-Carrying Conductor in a Magnetic Field"
+     }
+    },
+    {
+     "n": "12.4",
+     "title": {
+      "gu": "ઘરેલુ વિદ્યુત-પરિપથો",
+      "en": "Domestic Electric Circuits"
+     }
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": {
+    "gu": "આપણું પર્યાવરણ",
+    "en": "Our Environment"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "13.1",
+     "title": {
+      "gu": "નિવસનતંત્ર - તેનાં ઘટકો કયા છે ?",
+      "en": "Ecosystem – What Are Its Components?"
+     }
+    },
+    {
+     "n": "13.2",
+     "title": {
+      "gu": "આપણી પ્રવૃત્તિઓ પર્યાવરણને કેવી રીતે અસર પહોંચાડી શકે છે ?",
+      "en": "How Do Our Activities Affect the Environment?"
+     }
+    }
+   ]
+  }
+ ]
+}

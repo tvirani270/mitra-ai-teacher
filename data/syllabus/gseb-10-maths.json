@@ -1,0 +1,373 @@
+{
+ "board": "GSEB",
+ "class": "10",
+ "subject": "maths",
+ "title": {
+  "gu": "ગણિત",
+  "en": "Mathematics",
+  "hi": "गणित"
+ },
+ "source": {
+  "gu": "GSSTB Std 10 Gujarati medium Maths (GetFolderContentGsstb/45, file 427), contents pages VIII–IX checked by OCR and by eye on 13 Nov 2026. 'Introduction' and 'Summary' sections are left out as lessons.",
+  "en": "NCERT/GSEB Std 10 Mathematics (rationalised); English chapter titles as printed in brackets in the GSSTB Gujarati-medium book"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "gu": "વાસ્તવિક સંખ્યાઓ",
+    "en": "Real Numbers"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "1.2",
+     "title": {
+      "gu": "અંકગણિતનું મૂળભૂત પ્રમેય",
+      "en": "The Fundamental Theorem of Arithmetic"
+     }
+    },
+    {
+     "n": "1.3",
+     "title": {
+      "gu": "અસંમેય સંખ્યાઓનું પુનરાવર્તન",
+      "en": "Revisiting Irrational Numbers"
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": {
+    "gu": "બહુપદીઓ",
+    "en": "Polynomials"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "2.2",
+     "title": {
+      "gu": "બહુપદીનાં શૂન્યોનો ભૌમિતિક અર્થ",
+      "en": "Geometrical Meaning of the Zeroes of a Polynomial"
+     }
+    },
+    {
+     "n": "2.3",
+     "title": {
+      "gu": "બહુપદીનાં શૂન્યો અને સહગુણકો વચ્ચેનો સંબંધ",
+      "en": "Relationship between Zeroes and Coefficients of a Polynomial"
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": {
+    "gu": "દ્વિચલ સુરેખ સમીકરણયુગ્મ",
+    "en": "Pair of Linear Equations in Two Variables"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "3.2",
+     "title": {
+      "gu": "દ્વિચલ સુરેખ સમીકરણયુગ્મના ઉકેલ માટે આલેખની રીત",
+      "en": "Graphical Method of Solution of a Pair of Linear Equations"
+     }
+    },
+    {
+     "n": "3.3.1",
+     "title": {
+      "gu": "આદેશની રીત",
+      "en": "Substitution Method"
+     }
+    },
+    {
+     "n": "3.3.2",
+     "title": {
+      "gu": "લોપની રીત",
+      "en": "Elimination Method"
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": {
+    "gu": "દ્વિઘાત સમીકરણ",
+    "en": "Quadratic Equations"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "4.2",
+     "title": {
+      "gu": "દ્વિઘાત સમીકરણ",
+      "en": "Quadratic Equations"
+     }
+    },
+    {
+     "n": "4.3",
+     "title": {
+      "gu": "અવયવીકરણ વડે દ્વિઘાત સમીકરણનો ઉકેલ",
+      "en": "Solution of a Quadratic Equation by Factorisation"
+     }
+    },
+    {
+     "n": "4.4",
+     "title": {
+      "gu": "બીજનાં સ્વરૂપ",
+      "en": "Nature of Roots"
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": {
+    "gu": "સમાંતર શ્રેણી",
+    "en": "Arithmetic Progressions"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "5.2",
+     "title": {
+      "gu": "સમાંતર શ્રેણી",
+      "en": "Arithmetic Progressions"
+     }
+    },
+    {
+     "n": "5.3",
+     "title": {
+      "gu": "સમાંતર શ્રેણીનું n મું પદ",
+      "en": "nth Term of an AP"
+     }
+    },
+    {
+     "n": "5.4",
+     "title": {
+      "gu": "સમાંતર શ્રેણીનાં પ્રથમ n પદનો સરવાળો",
+      "en": "Sum of First n Terms of an AP"
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": {
+    "gu": "ત્રિકોણ",
+    "en": "Triangles"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "6.2",
+     "title": {
+      "gu": "સમરૂપ આકૃતિઓ",
+      "en": "Similar Figures"
+     }
+    },
+    {
+     "n": "6.3",
+     "title": {
+      "gu": "ત્રિકોણોની સમરૂપતા",
+      "en": "Similarity of Triangles"
+     }
+    },
+    {
+     "n": "6.4",
+     "title": {
+      "gu": "ત્રિકોણોની સમરૂપતાનો સિદ્ધાંત",
+      "en": "Criteria for Similarity of Triangles"
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": {
+    "gu": "યામ ભૂમિતિ",
+    "en": "Coordinate Geometry"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "7.2",
+     "title": {
+      "gu": "અંતરસૂત્ર",
+      "en": "Distance Formula"
+     }
+    },
+    {
+     "n": "7.3",
+     "title": {
+      "gu": "વિભાજન સૂત્ર",
+      "en": "Section Formula"
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": {
+    "gu": "ત્રિકોણમિતિનો પરિચય",
+    "en": "Introduction to Trigonometry"
+   },
+   "core": true,
+   "sections": [
+    {
+     "n": "8.2",
+     "title": {
+      "gu": "ત્રિકોણમિતીય ગુણોત્તરો",
+      "en": "Trigonometric Ratios"
+     }
+    },
+    {
+     "n": "8.3",
+     "title": {
+      "gu": "વિશિષ્ટ માપના ખૂણા માટેના ત્રિકોણમિતીય ગુણોત્તરો",
+      "en": "Trigonometric Ratios of Some Specific Angles"
+     }
+    },
+    {
+     "n": "8.4",
+     "title": {
+      "gu": "ત્રિકોણમિતીય નિત્યસમો",
+      "en": "Trigonometric Identities"
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": {
+    "gu": "ત્રિકોણમિતિના ઉપયોગો",
+    "en": "Some Applications of Trigonometry"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "9.1",
+     "title": {
+      "gu": "ઊંચાઈ અને અંતર",
+      "en": "Heights and Distances"
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": {
+    "gu": "વર્તુળ",
+    "en": "Circles"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "10.2",
+     "title": {
+      "gu": "વર્તુળનો સ્પર્શક",
+      "en": "Tangent to a Circle"
+     }
+    },
+    {
+     "n": "10.3",
+     "title": {
+      "gu": "સમતલના કોઈ બિંદુમાંથી વર્તુળના સ્પર્શકની સંખ્યા",
+      "en": "Number of Tangents from a Point on a Circle"
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": {
+    "gu": "વર્તુળ સંબંધિત ક્ષેત્રફળ",
+    "en": "Areas Related to Circles"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "11.1",
+     "title": {
+      "gu": "વર્તુળના વૃત્તાંશ અને વૃત્તખંડનું ક્ષેત્રફળ",
+      "en": "Areas of Sector and Segment of a Circle"
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": {
+    "gu": "પૃષ્ઠફળ અને ઘનફળ",
+    "en": "Surface Areas and Volumes"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "12.2",
+     "title": {
+      "gu": "સંયોજિત ઘન પદાર્થોનું કુલ પૃષ્ઠફળ",
+      "en": "Surface Area of a Combination of Solids"
+     }
+    },
+    {
+     "n": "12.3",
+     "title": {
+      "gu": "સંયોજિત ઘન પદાર્થોનું ઘનફળ",
+      "en": "Volume of a Combination of Solids"
+     }
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": {
+    "gu": "આંકડાશાસ્ત્ર",
+    "en": "Statistics"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "13.2",
+     "title": {
+      "gu": "વર્ગીકૃત માહિતીનો મધ્યક",
+      "en": "Mean of Grouped Data"
+     }
+    },
+    {
+     "n": "13.3",
+     "title": {
+      "gu": "વર્ગીકૃત માહિતીનો બહુલક",
+      "en": "Mode of Grouped Data"
+     }
+    },
+    {
+     "n": "13.4",
+     "title": {
+      "gu": "વર્ગીકૃત માહિતીનો મધ્યસ્થ",
+      "en": "Median of Grouped Data"
+     }
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": {
+    "gu": "સંભાવના",
+    "en": "Probability"
+   },
+   "core": false,
+   "sections": [
+    {
+     "n": "14.1",
+     "title": {
+      "gu": "સંભાવના - પ્રશિષ્ટ અભિગમ",
+      "en": "Probability – A Theoretical Approach"
+     }
+    }
+   ]
+  }
+ ]
+}

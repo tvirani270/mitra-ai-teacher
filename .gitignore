@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+.vercel/
+*.tsbuildinfo
+playwright-report/
+test-results/
+*.mjs
+screenshots/
+
+release-check-out/
+!scripts/release-check.mjs
+!scripts/qa/*.mjs
+scripts/qa/.preview-url

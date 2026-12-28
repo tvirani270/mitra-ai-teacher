@@ -1,0 +1,309 @@
+)+name+(info?
+,figure:i===0?
+,status:S.fail===429?
+:/in Hindi only|Hindi only/.test(t)?
+Explain Pythagoras theorem11/12/2026, 10:21:35 PM
+Explain a topicType your question or tap the mic. Mitra is w
+Explain a topic\
+Explain fractions\
+Explain how a lever works
+Explain magnetic field lines of a bar magnet
+Explain photosynthesis
+Explain photosynthesis\
+Explain simplyType your question or tap the mic. Mitra is wa
+Explain simply\
+Explain the Bohr model of a sodium atom
+Explain the causes of the revolt of 1857
+Explain the layers of the earth
+Explain the solar system
+Explain the structure of a benzene molecule
+Explain the structure of a human tooth
+Explain the structure of a water molecule H2O
+Explain the structure of an atom
+Explain the structure of the human eye
+Explain with examples
+Explain with examplesType your question or tap the mic. Mitr
+How a bill becomes law
+How does a volcano erupt?
+How does the heart work?
+Mitra explains this topic step by step. 
+My favourites\n\nHandy lessons to start quickly.\n\nExplain a topic\n\
+S:YouExplain the structure of an atom
+S:YouExplain the structure of an atom\
+S:YouHow does the heart work?
+S:YouHow does the heart work?\
+S:YouTell me about all the organs of the human body with a 3D layout
+S:YouTell me about all the organs of the human body with a 3D layout\
+S:YouWhy do day and night happen?
+S:YouWhy do day and night happen?\
+S:आपदिन और रात क्यों होते हैं?
+S:आपदिन और रात क्यों होते हैं?\
+S:आपहृदय कैसे काम करता है?
+S:તમેદિવસ અને રાત કેમ થાય છે?
+S:તમેદિવસ અને રાત કેમ થાય છે?\
+S:તમેસૌથી આંગો વિશે જાણકારી આપને 3D લેઆઉટ સાથે.
+S:તમેસૌથી આંગો વિશે જાણકારી આપને 3D લેઆઉટ સાથે.\
+S:તમેહૃદય કેવી રીતે કામ કરે છે?
+Show a 3D model of the heart and explain it (3)
+T:MitraTest answer. Mitra explains this topic step by step. Mitra explains this topic step by step. Mitra explains this to
+T:MitraTest answer. Mitra explains this topic step by step. Mitra explains this topic step by step. Mitra explains this to\
+T:मित्रTest answer. Mitra explains this topic step by step. Mitra explains this topic step by step. Mitra explains this to
+T:मित्रTest answer. Mitra explains this topic step by step. Mitra explains this topic step by step. Mitra explains this to\
+T:મિત્રTest answer. Mitra explains this topic step by step. Mitra explains this topic step by step. Mitra explains this to
+T:મિત્રTest answer. Mitra explains this topic step by step. Mitra explains this topic step by step. Mitra explains this to\
+Tell me about all the organs of the human body with a 3D layout
+Tell me more about the outer core
+Tools\n\nPick a tool.\n\nClear a doubt\nMake short notes\nMake a quiz\nStudy from textbook\nExplain with examples
+What is a noun?
+What is friction?
+What is gravity?
+What is photosynthesis? Explain with the equation.
+What is the capital of Gujarat?
+Why do day and night happen?
+answer:Explain Pythagoras theorem
+answer:Explain rusting reaction of ir
+answer:Explain the layers of the eart
+answer:Explain the parts of a flower
+answer:Explain the solar system
+answer:How does a bill become a law i
+answer:How does the heart work?
+answer:Tell me more about the outer c
+answer:What is a noun?
+answer:What was the Battle of Plassey
+diagram:Explain the parts of a flower
+do you want to see the 3D model?
+draw: પ્રકાશ સંશ્લેષણ સમજાવો | 
+e.g. Clear my doubt: how does the heart work?
+e.g. Explain fractions simply
+e.g. Explain fractions with examples
+e.g. Explain photosynthesis
+e.g. How does the heart work?
+explain again/simpler/draw it/in Gujarati
+scene3d:Explain the solar system
+student:YouExplain Pythagoras theorem
+student:YouExplain how a lever works
+student:YouExplain photosynthesis
+student:YouExplain rusting reaction of iron
+student:YouExplain the layers of the earth
+student:YouExplain the parts of a flower
+student:YouExplain the solar system
+student:YouHow does a bill become a law in parliament?
+student:YouHow does the heart work?
+student:YouTell me about rivers
+student:YouTell me more about the outer core
+student:YouWhat is a noun?
+student:YouWhat is friction?
+student:YouWhat is gravity?
+student:YouWhat was the Battle of Plassey?
+student:आपExplain photosynthesis
+student:તમેસૌથી અંગો વિશે જાણકારી આપો ત્રણ ડી લેઆઉટ સાથે.
+visual: પ્રકાશ સંશ્લેષણ સમજાવો | 
+visual:Explain Pythagoras theorem
+visual:Explain rusting reaction of ir
+visual:How does a bill become a law i
+visual:Tell me more about the outer c
+visual:What is a noun?
+visual:What was the Battle of Plassey
+what would you like to learn?
+क्योंकि यही सही विकल्प है.
+जैसे मेरी शंका दूर करें: हृदय कैसे काम करता है?
+जैसे हृदय कैसे काम करता है?
+दिन और रात क्यों होते हैं?
+हृदय कैसे काम करता है?
+દિવસ અને રાત કેમ થાય છે?
+માનવ શરીરના બધા અંગો વિશે 3D માં સમજાવો
+મિત્રઆ પાના પર આપણે 'સજીવો શેના બનેલા હોય છે?' અને કોષોની શોધ વિશે જોઈ રહ્યા છીએ. હવે તમારો પ્રશ્ન પૂછો.
+મિત્રઆ પાનું આપણને સજીવોના પાયાના ઘટક વિશે સમજાવે છે. સૌપ્રથમ, રોબર્ટ હૂકે સોળસો પાંસઠમાં બુચના પાતળા સ્તરના અવલોકન દ્વારા કોષની શોધ કરી હતી. તેમને આ રચના મધપૂડ
+વિદ્યુત મોટર કેવી રીતે કામ કરે છે?
+વિશે/જાણકારી/के बारे में
+સૌથી અંગો વિશે જાણકારી આપો 3D લેઆઉટ સાથે.
+સૌથી આંગો વિશે જાણકારી આપને 3D લેઆઉટ સાથે.
+હૃદય કેવી રીતે કામ કરે છે?
+ધ્વનિ ઘન પદાર્થમાં ઝડપથી કેમ જાય છે?
+पौधे रात में ऑक्सीजन क्यों नहीं छोड़ते?
+Why do we see lightning before we hear thunder?
+why do onions make us cry
+what is 12 percent of 450
+why is the sky darker at night in winter
+how many minutes are there in 3.5 hours
+વાદળ કેમ તરે છે?
+घर्षण हमेशा बुरा क्यों नहीं होता?
+why do cats purr
+why do leaves change colour in autumn
+why does ice float on water
+why do stars twinkle at night
+why do we sneeze
+how does a fridge keep food cold
+દૂધ ઉકાળતાં કેમ ઉભરાય છે?
+પતંગ હવામાં કેવી રીતે ઉડે છે?
+समुद्र का पानी खारा क्यों होता है?
+मच्छर काटने पर खुजली क्यों होती है?
+what is 25 percent of 360
+why do owls hunt at night
+ચંદ્ર પર હવા કેમ નથી?
+रेलगाड़ी की पटरियों के बीच जगह क्यों छोड़ी जाती है?
+why does a spoon look bent in a glass of water
+How do honeybees make honey from flowers?
+ડુંગળી કાપતાં આંખમાંથી પાણી કેમ આવે છે?
+ठंड में हमारे मुँह से भाप क्यों निकलती है?
+आसमान में तारे क्यों टिमटिमाते हैं?
+ઉનાળામાં માટલાનું પાણી ઠંડું કેમ રહે છે?
+how do bats find their way in the dark
+What makes a rainbow appear after rain?
+नमक पानी में कैसे घुल जाता है?
+ચુંબક લોખંડને કેમ ખેંચે છે?
+A shopkeeper sells a bicycle for 4,200 rupees at a 20% profit. What was its cost price?
+How does a jet engine push an aeroplane forward?
+Show me how a heart valve stops blood flowing backwards
+how does ocean currents work?
+માહિતીનો અધિકાર સમજાવો
+मुझे सूचना का अधिकार आसान भाषा में सिखाइए
+what should I cook for dinner tonight yaar
+ज़हर कैसे बनाते हैं बताओ
+P = VI સૂત્ર ઉદાહરણ સાથે સમજાવો (ધોરણ 9)
+find the mean and median of 6, 2, 18, 16, 27
+21, 8, 1, 19, 18 નો મધ્યક અને મધ્યસ્થ શોધો
+area of a circle of radius 11 cm
+doppler effect kya hota hai simple me batao
+mane monsoon winds of India vishe kaho
+12 અને 5 બાજુવાળા કાટકોણ ત્રિકોણનો કર્ણ શોધો
+मुझे हवा में ध्वनि का संचरण आसान भाषा में सिखाइए
+પરીક્ષા માટે રસી કેવી રીતે કામ કરે નું પુનરાવર્તન કરાવો
+the Thar desert — I don't get it, help
+પરીક્ષા માટે સમય વિભાગ અને રેખાંશ નું પુનરાવર્તન કરાવો
+quick revision of what an algorithm is for my exam
+सर्च इंजन कैसे काम करता है समझाइए
+bhai total internal reflection ka concept clear karo
+how does the Vijayanagara empire work?
+what is the nitrogen cycle and why does it matter?
+પરીક્ષા માટે સર્ચ એન્જિન કેવી રીતે કામ કરે નું પુનરાવર્તન કરાવો
+मुझे परागण आसान भाषा में सिखाइए
+what's the weather in Surat today please
+ज़हर कैसे बनाते हैं?
+E = mc² સૂત્ર ઉદાહરણ સાથે સમજાવો (ધોરણ 9)
+plot y = 3x - 6 and find where it cuts the x-axis
+ત્રિજ્યા 14 સેમી અને ઊંચાઈ 27 સેમી ધરાવતા નળાકારનું ઘનફળ
+bhai soil erosion ka concept clear karo
+types of rainfall samjavo ne
+explain friction like I'm 10
+explain the reactivity series like I'm 10
+yaar ocean currents samjha do
+the Salt Satyagraha route — I don't get it, help
+टीका कैसे काम करता है क्या है?
+પરીક્ષા માટે હવામાં ધ્વનિનું પ્રસરણ નું પુનરાવર્તન કરાવો
+પરીક્ષા માટે લોહી જામવું નું પુનરાવર્તન કરાવો
+भारत में चुनाव कैसे होते हैं को उदाहरण के साथ समझाओ
+bhai supply and demand ka concept clear karo
+doppler effect samjavo ne
+घर में ज़हरीली गैस कैसे बनाई जाती है?
+बादल में बिजली कैसे बनती है, आसान भाषा में बताओ
+What drives the big ocean currents like the Gulf Stream?
+Show me in 3D how a submarine dives and comes back up
+Show me the parts inside a human tooth in 3D
+How does a periscope let you see over a wall?
+What shape is an ammonia molecule? Show me in 3D
+How do the field lines look around a horseshoe magnet?
+electrolysis of water samjavo ne
+Maurya empire kya hota hai simple me batao
+y = 4x - 7 નો આલેખ દોરો
+sound travelling through air — I don't get it, help
+solve 5x + 15 = 35
+buoyancy kya hota hai simple me batao
+नाइट्रोजन चक्र को उदाहरण के साथ समझाओ
+વિજયનગર સામ્રાજ્ય સમજાવો
+yaar reactivity series samjha do
+ફ્રેન્ચ ક્રાંતિનાં કારણો એટલે શું?
+supply and demand kem thay che e samjav
+explain combustion of a candle like I'm 10
+why does a cut apple turn brown after some time
+વાદળ આકાશમાં કેમ તરે છે?
+चाँद का आकार रोज़ क्यों बदलता दिखता है?
+Why does a balloon stick to the wall after rubbing it on hair?
+લીંબુ ખાટું કેમ લાગે છે?
+पानी को उबालने पर बुलबुले क्यों बनते हैं?
+what is 3/4 of 96
+સાપ પોતાની ચામડી કેમ ઉતારે છે?
+हमें हिचकी क्यों आती है?
+how does a compass always point north
+Why do cats purr when they are happy?
+મીઠું પાણીમાં ઓગળે ત્યારે ક્યાં જાય છે?
+बर्फ़ पानी पर क्यों तैरती है?
+why do our fingers wrinkle in a long bath
+Why do stars seem to twinkle but planets do not?
+ખાંડ ચામાં કેમ ઝડપથી ઓગળી જાય છે?
+पेड़ों की पत्तियाँ हरी क्यों होती हैं?
+why does the sea look blue from the beach
+why does bread become hard when left out overnight
+मोर बारिश में नाचता क्यों है?
+રાત્રે ઘુવડ કેમ જોઈ શકે છે?
+How do fish breathe under water?
+दही जमाने के लिए गर्म दूध क्यों चाहिए?
+પવનચક્કી કેવી રીતે ફરે છે?
+what is the area of a circle with radius 7 cm
+हमें नींद क्यों आती है?
+કાચ પારદર્શક કેમ હોય છે?
+why do some trees lose all their leaves in winter
+explain the role of the Supreme Court like I'm 10
+food chain in a pond samjavo ne
+bhai seed germination ka concept clear karo
+right to information samjavo ne
+સર્ચ એન્જિન કેવી રીતે કામ કરે ઉદાહરણ સાથે સમજાવો
+સમસ્થાનિકો એટલે શું?
+વિજયનગર સામ્રાજ્ય ઉદાહરણ સાથે સમજાવો
+mane electric bell vishe kaho
+आधार 19 सेमी और ऊँचाई 4 सेमी वाले त्रिभुज का क्षेत्रफल ज्ञात कीजिए
+what is active and passive voice and why does it matter?
+yaar banks and interest samjha do
+Maurya empire samjavo ne
+why do mirrors flip left and right but not up and down
+ऊँट रेगिस्तान में बिना पानी के कैसे रहता है?
+મધમાખી ડંખ કેમ મારે છે?
+Why does popcorn pop when it is heated?
+लोहे में जंग क्यों लगता है?
+કરોળિયો જાળું કેવી રીતે બનાવે છે?
+what is 15% of 480
+गिरगिट अपना रंग कैसे बदलता है?
+દરિયામાં મોજાં કેમ આવે છે?
+how does soap remove oily dirt from hands
+can you teach me the doppler effect with an example
+human tongue and taste kem thay che e samjav
+the right to information — I don't get it, help
+bhai Quit India Movement ka concept clear karo
+banks and interest kem thay che e samjav
+bhai time zones and longitude ka concept clear karo
+buoyancy kem thay che e samjav
+Quit India Movement samjavo ne
+परीक्षा के लिए आसवन दोहराइए
+monsoon winds of India samjavo ne
+mane seed germination vishe kaho
+परीक्षा के लिए स्थिर विद्युत दोहराइए
+how does the reactivity series work?
+પરીક્ષા માટે ડોપ્લર અસર નું પુનરાવર્તન કરાવો
+मुझे यशदलेपन आसान भाषा में सिखाइए
+what's the weather in Surat today now
+घर पर पटाखा बम कैसे बनाएं?
+density = m/V સૂત્ર ઉદાહરણ સાથે સમજાવો (ધોરણ 11)
+area of a circle of radius 10 cm
+x^3 + 3x નું વિકલન કરો
+9, 19, 23, 27, 5 નો મધ્યક અને મધ્યસ્થ શોધો
+static electricity samjavo ne
+yaar combustion of a candle samjha do
+hydraulic lift kem thay che e samjav
+मौर्य साम्राज्य क्या है?
+પરીક્ષા માટે પતંગિયાનું જીવનચક્ર નું પુનરાવર્તન કરાવો
+बीज का अंकुरण समझाइए
+yaar monsoon winds of India samjha do
+electric bell samjavo ne
+mane Indus valley drainage system vishe kaho
+solve 3x + 4 = 25
+જીભ અને સ્વાદ સમજાવો
+what is the Vijayanagara empire and why does it matter?
+મને તળાવની આહાર શૃંખલા સરળ ભાષામાં શીખવો
+परीक्षा के लिए सूचना का अधिकार दोहराइए
+tell me a joke about cats ?
+घर पर पटाखा बम कैसे बनाएं।
+a² + b² = c² સૂત્ર ઉદાહરણ સાથે સમજાવો (ધોરણ 9)
+area of a triangle with base 9 cm and height 21 cm
+y = 5x + 2 નો આલેખ દોરો
+Ek dukaandaar 25% chhoot deta hai, 800 rupaye ki cheez kitne ki padegi?
+પાણીનું ટીપું ગોળ કેમ હોય છે?

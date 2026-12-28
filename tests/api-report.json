@@ -1,0 +1,24 @@
+{
+  "token": {
+    "status": 200,
+    "tokenReceived": true
+  },
+  "live": {
+    "setup": true,
+    "turns": 1,
+    "audioBytes": 255363,
+    "transcript": "કોષ એ તમામ જીવંત સજીવોનો રચનાત્મક અને કાર્યાત્મક પાયાનો એકમ છે."
+  },
+  "textAnswer": {
+    "status": 500,
+    "text": "The teacher could not respond just now. Please check the Gemini configuration and try again."
+  },
+  "tts": {
+    "status": 200,
+    "audioBytes": 165648
+  },
+  "vision": {
+    "status": 500,
+    "text": "The teacher could not respond just now. Please check the Gemini configuration and try again."
+  }
+}

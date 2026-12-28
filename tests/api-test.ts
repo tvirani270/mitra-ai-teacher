@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { isFollowUp, subjectWords, heuristicAdapt, topicKey } from "../lib/adapt";
+import { matchTopic, isMath, mathGeo } from "../lib/topics";
+import { ruleScene } from "../lib/scene3dRules";
+import { speechText, stripMarkers, extractChips, segments } from "../lib/speech";
+import { checkEquation, checkExpression, numbersMatch } from "../lib/mathcheck";
+import { checkVisual } from "../lib/visualcheck";
+
+// 1. Topic matching (including solar cell vs animal cell fix)
+assert.equal(matchTopic("How does the human heart work?"), "heart");
+assert.equal(matchTopic("How does a solar cell work?"), "solarpanel");
+assert.equal(matchTopic("What is an electric cell?"), "battery"); // 3D battery cell instead of 2D diagram
+assert.equal(matchTopic("Explain animal cell structure"), "cell");
+assert.equal(matchTopic("What is cellular respiration?"), null); // not lungs
+assert.equal(matchTopic("Explain how a car works"), "car");
+assert.equal(matchTopic("How does a car engine work?"), "engine");
+assert.equal(matchTopic("How does an airplane fly?"), "airplane");
+assert.equal(matchTopic("Taj Mahal architecture"), "tajmahal");
+assert.equal(matchTopic("What is carbon?"), null); // "car" must not match "carbon"
+assert.equal(matchTopic("How does a steam turbine generate electricity?"), null); // "gene" must not match "generate"
+
+// 2. Maths routing
+assert.equal(isMath("Solve 2x + 5 = 15"), true);
+assert.equal(isMath("6CO2 + 6H2O -> C6H12O6 + 6O2"), false);
+assert.equal(mathGeo("Find the area of a triangle with base 6 and height 4"), true);
+
+// 3. Follow-up & topic change detection (stale model prevention)
+assert.equal(isFollowUp("explain in more detail", "How does the human heart work?"), true);
+assert.equal(isFollowUp("vadhu deep ma samjavo", "How does the human heart work?"), true);
+assert.equal(isFollowUp("What is pH?", "How does the human heart work?"), false);
+assert.equal(isFollowUp("Explain the brain", "How does the human heart work?"), false);
+assert.equal(isFollowUp("What is AC and DC?", "How does the human heart work?"), false);
+assert.ok(subjectWords("What is pH?").includes("ph"));
+
+// 4. Adaptive confusion detection
+assert.equal(heuristicAdapt("samajh nahi aaya"), "confused");
+assert.equal(heuristicAdapt("draw a diagram of this"), "draw");
+
+// 5. Rule-based 3D scenes
+assert.equal(ruleScene("Explain the layers of the Earth", "", "English")?.preset, "earth_layers");
+assert.equal(ruleScene("Bohr model of carbon atom", "", "English")?.preset, "bohr_atom");
+assert.equal(ruleScene("Explain how a car works", "", "English")?.preset, "car");
+assert.equal(ruleScene("Explain Vidhansabha", "", "English")?.preset, "vidhansabha");
+assert.equal(ruleScene("How does a rocket launch?", "", "English")?.preset, "rocket");
+assert.equal(ruleScene("Explain an airplane", "", "English")?.preset, "airplane");
+assert.equal(ruleScene("Taj Mahal architecture", "", "English")?.preset, "taj_mahal");
+assert.equal(ruleScene("Explain how a helicopter flies", "", "English")?.preset, "helicopter");
+assert.equal(ruleScene("How does a DSLR camera work?", "", "English")?.preset, "camera");
+assert.equal(ruleScene("How does a submarine dive and float?", "", "English")?.preset, "submarine");
+assert.equal(ruleScene("How does an electric circuit with a battery and bulb work?", "", "English")?.preset, "electric_circuit");
+assert.equal(ruleScene("Explain the water cycle", "", "English")?.preset, "water_cycle");
+assert.equal(ruleScene("Explain photosynthesis", "", "English")?.preset, "photosynthesis");
+assert.equal(ruleScene("Explain light refraction through a glass prism", "", "English")?.preset, "optics");
+assert.equal(matchTopic("How does a laptop computer work?"), "laptop");
+assert.equal(matchTopic("How does a guitar produce sound?"), "guitar");
+assert.equal(matchTopic("Explain parts of a pulley"), "pulley");
+assert.equal(matchTopic("Horseshoe magnet field"), "magnet");
+assert.equal(ruleScene("Horseshoe magnet field", "", "English"), null);
+
+// 6. Speech & marker stripping
+assert.equal(stripMarkers("Look at [[part:aorta]] the **aorta**.\n[[chips:Try quiz | Example]]"), "Look at the **aorta**.");
+assert.deepEqual(extractChips("Explanation.\n[[chips:One | Two | Three]]"), ["One", "Two", "Three"]);
+assert.ok(!speechText("2H_2 + O_2 -> 2H_2O", "en").includes("_"));
+assert.ok(segments("First sentence. Second sentence.", 120, "en").length >= 1);
+
+// 7. Maths & visual validation
+assert.equal(checkEquation("2x + 5 = 15", "x", ["5"]), true);
+assert.equal(checkEquation("2x + 5 = 15", "x", ["4"]), false);
+assert.equal(checkExpression("3 * 4 + 2", "14"), true);
+assert.equal(numbersMatch("The current is 2.5 A", 2.5, "A").value, true);
+
+const chk = checkVisual({
+  template: "chemistry",
+  equation: "H_2 + O_2 -> H_2O",
+  lines: [{ latex: "2 + 3 = 6", step: "s1" }],
+});
+assert.ok(chk.notes.includes("equation-balanced"));
+assert.ok(chk.notes.includes("math:1"));
+assert.equal(topicKey("Explain photosynthesis"), "photosynthesis");
+
+console.log("All Mitra unit/regression checks passed!");
