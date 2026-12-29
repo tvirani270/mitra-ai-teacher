@@ -20,7 +20,7 @@ export async function POST(req:NextRequest){
   const hist=messages.slice(-13,-1).map(m=>({role:m.role==="student"?"user":"model",parts:[{text:m.text.slice(0,3000)}]}));
   const last=messages.at(-1); if(!last)return NextResponse.json({error:"Ask a question first."},{status:400});
   const msg:any[]=image?[{text:last.text+"\nUse the attached textbook page. Explain what is relevant, and do not guess unclear details."},{inlineData:image}]:[{text:last.text}];
-  const pl=plan(last.text,topic,profile.language);
+  const pl=plan(last.text,topic,profile.language,profile.grade);
   const sys=teacherPrompt(profile)+pl.text+(context?`\nLESSON CONTEXT (what is on the student's page / board right now — stay on THIS topic unless the student clearly asks something new): ${context.slice(0,1500)}`:"")+(adaptHint?("\nADAPTIVE RE-TEACH ("+(adaptMode||"drawing")+"): "+adaptHint):"")+(focus&&featureOn("results")?"\nLAST YEAR'S RESULTS (only if this question is about one of these subjects): "+String(focus).slice(0,400)+" For such a question go more slowly: smaller steps, two everyday examples instead of one, and a fully worked example. Do not mention marks or that the student is weak.":"")+(replyHintFor(last.text||"",profile.language)?"\n"+replyHintFor(last.text||"",profile.language):"")+"\nNEVER say you cannot draw. If asked to draw, say you will draw it and teach from the board.";
   /* v22: an overloaded model can sit with no first token; normal first tokens come in 1.5-3 s (maths with LOW thinking up to ~8 s).
      With fastVoice the first two tries give up sooner (8 s / 10 s for maths or photos, then 9 s) and the chain moves on; later tries stay patient. */

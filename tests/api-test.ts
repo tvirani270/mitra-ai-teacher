@@ -5,6 +5,9 @@ import { ruleScene } from "../lib/scene3dRules";
 import { speechText, stripMarkers, extractChips, segments } from "../lib/speech";
 import { checkEquation, checkExpression, numbersMatch } from "../lib/mathcheck";
 import { checkVisual } from "../lib/visualcheck";
+import { normalizeMathMd, mathPlainFallback, mathAriaLabel, cleanGeneratedSpelling, ensureDistinctPrimes, cleanTextRecord } from "../lib/mathFmt";
+import { t as i18n, quickQsFor } from "../lib/i18n";
+import { sessionsMerge, sessionsDelete, sessionsLoad, mistakeAdd, mistakesGet, mistakeResolve, reviewSchedule, reviewsGet, reviewMarkDone, profileSaveSlot, profilesList, profileDeleteSlot } from "../lib/v18store";
 
 // 1. Topic matching (including solar cell vs animal cell fix)
 assert.equal(matchTopic("How does the human heart work?"), "heart");
@@ -84,5 +87,58 @@ const chk = checkVisual({
 assert.ok(chk.notes.includes("equation-balanced"));
 assert.ok(chk.notes.includes("math:1"));
 assert.equal(topicKey("Explain photosynthesis"), "photosynthesis");
+
+// 8. PDF #04/#05/#06: Math formatting, Unicode fallback, spelling & HCF distinct-primes guard
+assert.equal(normalizeMathMd("Find a^2b^2 and \\sqrt{5}"), "Find $a^2b^2$ and $\\sqrt{5}$");
+assert.equal(normalizeMathMd("Already $a^2b^2$ and A \\rightarrow B"), "Already $a^2b^2$ and A $\\rightarrow$ B");
+assert.ok(mathPlainFallback("$\\sqrt{5} + a^2b^2$").includes("√5"));
+assert.ok(mathPlainFallback("$\\sqrt{5} + a^2b^2$").includes("²"));
+assert.ok((mathAriaLabel("$\\frac{1}{2} + x^2$") || "").includes("over"));
+assert.equal(cleanGeneratedSpelling("Vector Subraction and eqation"), "Vector Subtraction and equation");
+assert.equal(ensureDistinctPrimes("If a and b are prime numbers, find HCF(a, b)"), "If a and b are distinct prime numbers, find HCF(a, b)");
+assert.equal(ensureDistinctPrimes("If a and b are distinct prime numbers, find LCM(a, b)"), "If a and b are distinct prime numbers, find LCM(a, b)");
+const rec = cleanTextRecord({ q: "Vector Subraction with prime numbers a and b for HCF", options: ["Chemcial"] });
+assert.ok(rec.q.includes("Subtraction") && rec.q.includes("distinct prime numbers"));
+assert.equal(rec.options[0], "Chemical");
+
+// 9. PDF #10/#22/#24: Grade-tiered Quick Practice & UI localization parity
+assert.notEqual(quickQsFor("en", 1)[0].q, quickQsFor("en", 10)[0].q);
+assert.notEqual(quickQsFor("gu", 3)[0].q, quickQsFor("gu", 10)[0].q);
+for (const lg of ["en", "gu", "hi"] as const) {
+  const dict = i18n(lg);
+  assert.ok(dict.namePh.length > 0);
+  assert.ok(dict.localNote.length > 20);
+  assert.ok(quickQsFor(lg, 1).length >= 4);
+}
+
+// 10. PDF #29, F05, F06, F08: Multi-tab session merge, Mistake Notebook, Spaced Review, Profiles
+const mem = new Map<string, string>();
+(globalThis as any).localStorage = {
+  getItem: (k: string) => mem.get(k) ?? null,
+  setItem: (k: string, v: string) => { mem.set(k, String(v)); },
+  removeItem: (k: string) => { mem.delete(k); },
+};
+const sTab1 = [{ id: "c1", title: "Tab 1 Heart", at: 1000, messages: [{ id: "1", role: "student" as const, text: "Heart", at: 1000 }, { id: "2", role: "teacher" as const, text: "Ans 1", at: 1001 }] }];
+const sTab2 = [{ id: "c2", title: "Tab 2 Car", at: 2000, messages: [{ id: "3", role: "student" as const, text: "Car", at: 2000 }, { id: "4", role: "teacher" as const, text: "Ans 2", at: 2001 }] }];
+sessionsMerge(sTab1);
+const merged = sessionsMerge(sTab2);
+assert.equal(merged.length, 2);
+assert.ok(merged.some(s => s.id === "c1") && merged.some(s => s.id === "c2"));
+assert.equal(sessionsDelete("c1").length, 1);
+assert.equal(sessionsLoad()[0].id, "c2");
+
+const prof = { name: "Arya", grade: "8", board: "GSEB", language: "Gujarati", uiLanguage: "English" as const };
+profileSaveSlot(prof);
+profileSaveSlot({ ...prof, grade: "2", name: "Kavy" });
+assert.equal(profilesList().length, 2);
+assert.equal(profileDeleteSlot("kavy::2").length, 1);
+
+mistakeAdd(prof, { id: "m1", subject: "maths", ch: 1, q: "2+2?", yourAns: "5", correctAns: "4", kind: "wrong" });
+assert.equal(mistakesGet(prof).length, 1);
+assert.equal(mistakeResolve(prof, "m1").length, 0);
+
+reviewSchedule(prof, { id: "r1", book: "GSEB|8|en|science", ch: 1, sec: "1.1", title: "Crop", days: 1 });
+assert.equal(reviewsGet(prof).length, 1);
+assert.equal(reviewMarkDone(prof, "r1").length, 0);
 
 console.log("All Mitra unit/regression checks passed!");
